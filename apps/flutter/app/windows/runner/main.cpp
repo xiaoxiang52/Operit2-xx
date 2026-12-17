@@ -33,6 +33,7 @@ namespace {
 
 constexpr wchar_t kOperitToastAppUserModelId[] = OPERIT_WIDEN(OPERIT_APP_USER_MODEL_ID);
 constexpr wchar_t kOperitAppName[] = OPERIT_WIDEN(OPERIT_APP_NAME);
+constexpr wchar_t kOperitDisplayName[] = OPERIT_WIDEN(OPERIT_APP_DISPLAY_NAME);
 
 /// Throws a descriptive startup error when one Windows toast setup call fails.
 void RequireWindowsToastSuccess(HRESULT result, const char* operation) {
@@ -401,7 +402,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     FlutterWindow window(project, data_rescue);
     Win32Window::Point origin(10, 10);
     Win32Window::Size size(1280, 720);
-    if (!window.Create(kOperitAppName, origin, size)) {
+    if (!window.Create(kOperitDisplayName, origin, size)) {
       return EXIT_FAILURE;
     }
     window.SetQuitOnClose(true);

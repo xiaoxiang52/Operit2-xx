@@ -18,4 +18,12 @@
 #define OPERIT_WIDEN_LITERAL(value) L##value
 #define OPERIT_WIDEN(value) OPERIT_WIDEN_LITERAL(value)
 
+
+// === rebrand: 独立显示名（窗口标题等可见处使用；内部标识仍用 OPERIT_APP_NAME）===
+#ifdef OPERIT_DEBUG_VARIANT
+#define OPERIT_APP_DISPLAY_NAME "字都智能体 Debug"
+#else
+#define OPERIT_APP_DISPLAY_NAME "字都智能体"
+#endif
+
 #endif

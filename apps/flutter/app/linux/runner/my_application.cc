@@ -111,7 +111,7 @@ static void register_data_rescue_desktop_entry() {
   }
   g_autofree gchar* quoted = quote_desktop_exec_argument(executable);
   g_autofree gchar* content = g_strdup_printf(
-      "[Desktop Entry]\nType=Application\nName=" OPERIT_APP_NAME " Data Rescue\nExec=%s --data-rescue\nTerminal=false\nCategories=Utility;\n",
+      "[Desktop Entry]\nType=Application\nName=" OPERIT_APP_DISPLAY_NAME " Data Rescue\nExec=%s --data-rescue\nTerminal=false\nCategories=Utility;\n",
       quoted);
   g_autofree gchar* path = g_build_filename(
       directory, OPERIT_APP_DATA_DIRECTORY "-data-rescue.desktop", nullptr);
@@ -140,7 +140,7 @@ static void my_application_activate(GApplication* application) {
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
 
-  gtk_window_set_title(window, OPERIT_APP_NAME);
+  gtk_window_set_title(window, OPERIT_APP_DISPLAY_NAME);
 
   gtk_window_set_default_size(window, 1280, 720);
 

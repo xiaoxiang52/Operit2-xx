@@ -122,7 +122,7 @@ class ChatShareImageSurface extends StatelessWidget {
                       const OperitLogoMark(size: 24, contentScale: 0.84),
                       const SizedBox(width: 8),
                       Text(
-                        'Operit',
+                        '字都智能体',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: OperitFontWeight.bold,
                         ),

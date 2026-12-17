@@ -81,7 +81,7 @@ class _NewChatIntroOverlayState extends State<NewChatIntroOverlay>
 
   /// Rasterizes the wordmark offscreen and samples opaque pixels on a grid.
   Future<void> _precomputeMarkTargets() async {
-    const word = 'Operit';
+    const word = '字都智能体';
     const markFontSize = 60.0;
     const sampleStep = 2;
     final builder =
@@ -290,7 +290,7 @@ class _NewChatIntroOverlayState extends State<NewChatIntroOverlay>
 
   double _dissolveProgress(int elapsedMs) {
     // Hold the assembled wordmark crisp briefly before dissolving, so the
-    // "Operit" glyph is legible instead of blurring straight into the fade.
+    // "字都智能体" glyph is legible instead of blurring straight into the fade.
     final started = elapsedMs - (_assembleMs + _holdMs);
     if (started <= 0) {
       return 0;

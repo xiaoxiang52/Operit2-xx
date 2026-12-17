@@ -364,7 +364,7 @@ class _MacNoticeCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          'Operit',
+                          '字都智能体',
                           style: theme.textTheme.labelMedium?.copyWith(
                             color: onSurface.withValues(alpha: 0.62),
                             fontSize: 12,

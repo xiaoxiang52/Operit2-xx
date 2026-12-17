@@ -205,7 +205,7 @@ class StartupErrorApplication extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Operit2',
+      title: '字都智能体',
       home: Scaffold(
         body: SafeArea(
           child: ValueListenableBuilder<UnhandledErrorReport?>(
