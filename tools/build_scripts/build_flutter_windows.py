@@ -54,7 +54,8 @@ def main() -> int:
     apply_app_build_options(args)
     prepare_plugin_assets(flutter_assets=True)
     flutter_pub_get(enforce_lockfile=args.enforce_lockfile)
-    command = [flutter_command(), "build", "windows", "--release", "--no-pub"]
+    # ZIDU FIX: 本地离线 SDK 无标准 upstream remote，禁用 Flutter 更新检查避免 git ls-remote 卡住
+    command = [flutter_command(), "--no-version-check", "build", "windows", "--release", "--no-pub"]
     command.extend(flutter_build_options(args))
     if args.build_name:
         command.extend(["--build-name", args.build_name])

@@ -380,7 +380,8 @@ def dart_pub_get(enforce_lockfile: bool = False, env: dict[str, str] | None = No
 
 def flutter_pub_get(enforce_lockfile: bool = False, env: dict[str, str] | None = None) -> None:
     """Resolves app dependencies and generates native plugin registrants with FVM Flutter."""
-    command = [require_command("fvm"), "flutter", "pub", "get"]
+    # ZIDU FIX: 本地离线 SDK 无标准 upstream remote，禁用 Flutter 更新检查避免 git ls-remote 卡住
+    command = [require_command("fvm"), "flutter", "--no-version-check", "pub", "get"]
     if enforce_lockfile:
         command.append("--enforce-lockfile")
     run(command, cwd=FLUTTER_APP_DIR, env=env)
