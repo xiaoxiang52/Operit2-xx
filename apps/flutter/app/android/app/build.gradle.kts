@@ -345,7 +345,15 @@ val operitPluginSyncPython = if (System.getProperty("os.name").lowercase().conta
 val operitBridgeJniLibs = project.layout.projectDirectory.dir("src/main/jniLibs").asFile
 val operitIsWindows = System.getProperty("os.name").lowercase().contains("windows")
 
-val operitCmakeBin = android.sdkDirectory.resolve("cmake/3.22.1/bin")
+// ZIDU LOCAL BUILD: allow overriding the CMake bin dir via environment when the
+// Android SDK CMake component is not installed. Official CI never sets this, so
+// the default SDK path is unchanged there.
+val operitCmakeBinOverride = System.getenv("ZIDU_ANDROID_CMAKE_BIN")
+val operitCmakeBin = if (!operitCmakeBinOverride.isNullOrBlank()) {
+    file(operitCmakeBinOverride)
+} else {
+    android.sdkDirectory.resolve("cmake/3.22.1/bin")
+}
 val operitLibclangDir = when {
     System.getenv("OPERIT_LIBCLANG_DIR") != null ->
         file(System.getenv("OPERIT_LIBCLANG_DIR"))

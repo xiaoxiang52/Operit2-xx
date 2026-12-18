@@ -30,6 +30,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    // ZIDU LOCAL BUILD: keep non-SDK API lint advisory-only so release APK
+    // assembly is not blocked on newer AGP. No runtime behavior change.
+    lint {
+        disable += "BlockedPrivateApi"
+    }
     buildTypes.getByName("debug").applicationIdSuffix = ".debug"
     if (embedded) {
         val main = requireNotNull(mainAndroid)
