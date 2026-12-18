@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import os
 import re
 import shutil
 import struct
@@ -147,17 +148,23 @@ def build_windows_msi(release_dir: Path, destination: Path) -> Path:
     windows_version = msi_version(version)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     dotnet = require_command("dotnet")
+    # ZIDU FIX: 本地绿色 .NET 8 SDK (8.0.428) 会把 net472 项目的 win-x86 RID
+    # 规范化为 win7-x86，与仓库 packages.lock.json 里固化的 win-x86 不一致，
+    # 在 RestoreLockedMode=true 下触发 NU1004。仅本地设置 ZIDU_DOTNET_NO_LOCK=1 时
+    # 关闭锁定模式；官方 CI 不设该变量，行为完全不变。
+    lock_mode = "false" if os.environ.get("ZIDU_DOTNET_NO_LOCK") == "1" else "true"
+    locked = f"-p:RestoreLockedMode={lock_mode}"
     run([dotnet, "build", INSTALLER_DIR / "cleanup/Operit2DataCleanup.csproj", "-c", "Release",
-         "--nologo", "-p:RestoreLockedMode=true"], cwd=INSTALLER_DIR)
+         "--nologo", locked], cwd=INSTALLER_DIR)
     shutil.copy2(INSTALLER_DIR / "build/cleanup/bin/Release/net472/Operit2DataCleanup.exe", release_dir)
     shutil.copy2(INSTALLER_DIR / "README-Windows.txt", release_dir)
     payload = WORK_DIR / "Payload.wxs"
     write_payload(release_dir.resolve(), payload)
     run([dotnet, "build", INSTALLER_DIR / "ui/OperitInstaller.csproj", "-c", "Release",
-         "--nologo", "-p:RestoreLockedMode=true", f"-p:Platform={msbuild_platform}",
+         "--nologo", locked, f"-p:Platform={msbuild_platform}",
          f"-p:PlatformTarget={msbuild_platform}"], cwd=INSTALLER_DIR)
     run([dotnet, "build", INSTALLER_DIR / "actions/OperitCleanupActions.csproj", "-c", "Release",
-         "--nologo", "-p:RestoreLockedMode=true", f"-p:Platform={msbuild_platform}",
+         "--nologo", locked, f"-p:Platform={msbuild_platform}",
          f"-p:PlatformTarget={msbuild_platform}"], cwd=INSTALLER_DIR)
     run([dotnet, "tool", "restore"], cwd=INSTALLER_DIR)
     wix = [dotnet, "tool", "run", "wix", "--"]

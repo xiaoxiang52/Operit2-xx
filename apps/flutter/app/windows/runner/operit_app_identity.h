@@ -21,9 +21,9 @@
 
 // === rebrand: 独立显示名（窗口标题等可见处使用；内部标识仍用 OPERIT_APP_NAME）===
 #ifdef OPERIT_DEBUG_VARIANT
-#define OPERIT_APP_DISPLAY_NAME "字都智能体 Debug"
+#define OPERIT_APP_DISPLAY_NAME "\u5B57\u90FD\u667A\u80FD\u4F53 Debug"
 #else
-#define OPERIT_APP_DISPLAY_NAME "字都智能体"
+#define OPERIT_APP_DISPLAY_NAME "\u5B57\u90FD\u667A\u80FD\u4F53"
 #endif
 
 #endif

@@ -1,7 +1,11 @@
 cmake_minimum_required(VERSION 3.22)
 project(operit_local_llm LANGUAGES C CXX)
 if(MSVC)
-    add_compile_options(/utf-8 /FS)
+    # ZIDU FIX: 本机 MSVC 14.29 不允许重复的字符集选项 (D8016)。
+    # 两个 vendored 子项目各自添加：MNN 加 /source-charset:utf-8，
+    # llama.cpp/ggml 加 /utf-8。父级若再加任何 utf-8 相关选项都会与其冲突。
+    # 父级源码为纯 ASCII，无需显式字符集设置，只保留 /FS。
+    add_compile_options(/FS)
 endif()
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
@@ -139,6 +143,12 @@ target_include_directories(operit_local_llm PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_compile_definitions(operit_local_llm PRIVATE
     OPERIT_ENABLE_LLAMA=$<BOOL:${OPERIT_ENABLE_LLAMA}>
     OPERIT_ENABLE_MNN=$<BOOL:${OPERIT_ENABLE_MNN}>)
+# ZIDU FIX: inference.cpp 经 llama-common 的 jinja/utils.h 引入了 U+21B5 等非 ASCII 字符，
+# 该目标需要 /utf-8。但不能用目录级 add_compile_options，否则会被 MNN/ggml 子项目继承
+# 并与它们自带的字符集选项冲突 (D8016)。只给本目标单独设置即可。
+if(MSVC)
+    target_compile_options(operit_local_llm PRIVATE /utf-8)
+endif()
 if(OPERIT_ENABLE_LLAMA OR OPERIT_ENABLE_MNN)
     target_include_directories(operit_local_llm PRIVATE ${llama_SOURCE_DIR}/include ${llama_SOURCE_DIR}/vendor)
     target_link_libraries(operit_local_llm PRIVATE llama-common)

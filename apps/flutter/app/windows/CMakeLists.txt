@@ -39,8 +39,18 @@ add_definitions(-DUNICODE -D_UNICODE)
 # of modifying this function.
 function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_features(${TARGET} PUBLIC cxx_std_17)
-  target_compile_options(${TARGET} PRIVATE /W4 /WX /wd"4100")
+  # ZIDU FIX: /wd"4100" 带引号的写法在 VS2022/MSVC 14.4x 可用，
+  # 但本机 MSVC 14.29 会报 D8021 (无效数值参数)。/wd4100 写法通用。
+  # /wd4819: mdk-sdk 等第三方头文件含 GBK 字节，MSVC 14.29 在 /WX 下会把
+  # C4819 代码页警告变成错误；VS2022 默认按 UTF-8 处理无此问题。
+  target_compile_options(${TARGET} PRIVATE /W4 /WX /wd4100 /wd4819)
   target_compile_options(${TARGET} PRIVATE /EHsc)
+  # ZIDU FIX: audioplayers_windows 等插件通过 NuGet 的 .targets (MSBuild 格式)
+  # 引入 WIL 头文件路径，Ninja generator 不解析 .targets，需显式补 include 目录。
+  set(ZIDU_WIL_INCLUDE "${CMAKE_BINARY_DIR}/packages/Microsoft.Windows.ImplementationLibrary/include")
+  if(EXISTS "${ZIDU_WIL_INCLUDE}/wil/cppwinrt.h")
+    target_include_directories(${TARGET} PRIVATE "${ZIDU_WIL_INCLUDE}")
+  endif()
   # Serialize compiler PDB writes through MSPDBSRV during parallel MSVC builds.
   target_compile_options(${TARGET} PRIVATE /FS)
   target_compile_definitions(${TARGET} PRIVATE "_HAS_EXCEPTIONS=0")
