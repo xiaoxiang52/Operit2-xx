@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 from pathlib import Path
 import tempfile
 import urllib.request
@@ -53,7 +54,12 @@ def prepare_build_catalog(command: list[str | Path]) -> None:
     args = [str(part) for part in command]
     compiling = any(arg in ("build", "rustc", "check", "test") for arg in args)
     release = "--release" in args and any(arg in ("build", "rustc") for arg in args)
-    if not _prepared and compiling and (release or not BUNDLE_PATH.is_file()):
+    # ZIDU FIX: when ZIDU_PUB_OFFLINE=1 (local build without VLESS proxy),
+    # reuse the already bundled catalog snapshot instead of refreshing from
+    # models.dev. Official CI never sets this variable, so release builds there
+    # still refresh to the latest catalog.
+    offline_reuse = os.environ.get("ZIDU_PUB_OFFLINE") == "1" and BUNDLE_PATH.is_file()
+    if not _prepared and compiling and (release or not BUNDLE_PATH.is_file()) and not offline_reuse:
         refresh_bundle()
         _prepared = True
 
