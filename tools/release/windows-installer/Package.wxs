@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="Operit2" Manufacturer="Operit" Language="2052" Codepage="65001"
+  <Package Name="字都智能体" Manufacturer="字都智能体" Language="2052" Codepage="65001"
            Version="$(var.MsiVersion)" UpgradeCode="A60B4E40-8A60-4BCD-AB33-DA7D939E436D"
            Scope="perUser" InstallerVersion="500" Compressed="yes">
-    <SummaryInformation Codepage="936" Description="Operit2 $(var.ReleaseVersion) Windows 安装程序" />
+    <SummaryInformation Codepage="936" Description="字都智能体 $(var.ReleaseVersion) Windows 安装程序" />
     <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallInitialize"
-                  DowngradeErrorMessage="已安装更新版本的 Operit2，请使用更新的安装包。" />
+                  DowngradeErrorMessage="已安装更新版本的 字都智能体，请使用更新的安装包。" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <Property Id="OPERIT_WINDOWS_BUILD">
       <RegistrySearch Id="WindowsBuildNumber" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
                       Name="CurrentBuildNumber" Type="raw" Bitness="always64" />
     </Property>
     <Launch Condition="Installed OR (VersionNT64 AND OPERIT_WINDOWS_BUILD &gt;= 17763)"
-            Message="Operit2 需要 Windows 10 1809 或更新版本的 64 位 Windows。" />
+            Message="字都智能体 需要 Windows 10 1809 或更新版本的 64 位 Windows。" />
 
     <Icon Id="OperitIcon" SourceFile="$(var.AppIcon)" />
     <Property Id="ARPPRODUCTICON" Value="OperitIcon" />
     <Property Id="ARPHELPLINK" Value="https://github.com/AAswordman/Operit2" />
     <Property Id="ARPURLINFOABOUT" Value="https://operit.app" />
-    <Property Id="ARPCOMMENTS" Value="Operit2 $(var.ReleaseVersion) · AI 工作空间" />
+    <Property Id="ARPCOMMENTS" Value="字都智能体 $(var.ReleaseVersion) · AI 工作空间" />
     <Property Id="ARPNOMODIFY" Value="1" />
     <Property Id="OPERIT_RELEASE_VERSION" Value="$(var.ReleaseVersion)" />
     <Property Id="MsiLogging" Value="voicewarmup" />
@@ -53,7 +53,7 @@
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsFolder" Name="Programs">
-        <Directory Id="INSTALLFOLDER" Name="Operit2" />
+        <Directory Id="INSTALLFOLDER" Name="字都智能体" />
       </Directory>
     </StandardDirectory>
     <DirectoryRef Id="INSTALLFOLDER">
@@ -65,7 +65,7 @@
                        Type="string" Value="[INSTALLFOLDER]" />
       </Component>
     </DirectoryRef>
-    <Feature Id="Complete" Title="Operit2" Level="1">
+    <Feature Id="Complete" Title="字都智能体" Level="1">
       <ComponentGroupRef Id="AppFiles" />
       <ComponentRef Id="AppShortcuts" />
     </Feature>

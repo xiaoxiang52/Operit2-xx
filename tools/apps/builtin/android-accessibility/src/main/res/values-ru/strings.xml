@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Operit2 · Спецвозможности</string>
-    <string name="service_description">Позволяет Operit2 находить системные окна, читать структуру их интерфейсов и взаимодействовать с выбранным окном.</string>
+    <string name="app_name">字都智能体 · Спецвозможности</string>
+    <string name="service_description">Позволяет 字都智能体 находить системные окна, читать структуру их интерфейсов и взаимодействовать с выбранным окном.</string>
     <string name="brand_name">Operit · Спецвозможности</string>
     <string name="provider_label">Дополнение для Operit</string>
     <string name="hero_title">Управление экраном через Operit</string>

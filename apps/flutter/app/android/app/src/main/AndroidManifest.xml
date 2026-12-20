@@ -108,7 +108,7 @@
         <service android:name=".PluginSdkService" android:exported="true" />
         <service
             android:name=".OperitNotificationListener"
-            android:label="Operit notification access"
+            android:label="字都智能体 通知访问"
             android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>

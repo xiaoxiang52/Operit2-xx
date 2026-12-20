@@ -6,12 +6,12 @@
     <string name="root_su_path_error">Enter a valid su path without line breaks.</string>
     <string name="root_save_authorize">Save and authorize</string>
     <string name="operit_shared_storage">Internal storage</string>
-    <string name="operit_documents_private">Operit2 App Data</string>
-    <string name="operit_documents_runtime">Operit2 Runtime Data</string>
-    <string name="operit_documents_workspaces">Operit2 Workspaces</string>
+    <string name="operit_documents_private">字都智能体 App Data</string>
+    <string name="operit_documents_runtime">字都智能体 Runtime Data</string>
+    <string name="operit_documents_workspaces">字都智能体 Workspaces</string>
     <string name="data_rescue_shortcut_short">数据救援</string>
     <string name="data_rescue_shortcut_long">打开独立数据救援</string>
-    <string name="operit_core_service_name">Operit Core</string>
+    <string name="operit_core_service_name">字都智能体 Core</string>
     <string name="operit_core_service_status">Core runtime is available in the background</string>
     <string name="background_task_settings">Background tasks</string>
     <string name="background_battery_usage">App battery usage · Select “Unrestricted”</string>

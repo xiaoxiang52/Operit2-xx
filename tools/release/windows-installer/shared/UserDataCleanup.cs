@@ -129,7 +129,7 @@ namespace Operit.Installer
             try
             {
                 if (processes.Length != 0)
-                    throw new InvalidOperationException("请先退出所有 Operit2 窗口、后台进程及命令行，再继续。 ");
+                    throw new InvalidOperationException("请先退出所有 字都智能体 窗口、后台进程及命令行，再继续。 ");
             }
             finally { foreach (var process in processes) process.Dispose(); }
         }
@@ -286,15 +286,15 @@ namespace Operit.Installer
                 if (string.Equals(registered, "\"" + executable + "\" \"%1\"", StringComparison.OrdinalIgnoreCase))
                     Registry.CurrentUser.DeleteSubKeyTree(protocolKey, false);
             }
-            var menu = Path.Combine(programs, "Operit2");
+            var menu = Path.Combine(programs, "字都智能体");
             var shellType = Type.GetTypeFromProgID("WScript.Shell", true);
             dynamic shell = Activator.CreateInstance(shellType);
             try
             {
-                foreach (var path in new[] { Path.Combine(menu, "Operit2.lnk"),
-                    Path.Combine(menu, "Operit2 Data Rescue.lnk"), Path.Combine(menu, "Operit2 Data Cleanup.lnk"),
-                    Path.Combine(menu, "Operit2 Uninstall.lnk"),
-                    Path.Combine(desktop, "Operit2.lnk") })
+                foreach (var path in new[] { Path.Combine(menu, "字都智能体.lnk"),
+                    Path.Combine(menu, "字都智能体 数据救援.lnk"), Path.Combine(menu, "字都智能体 数据清理.lnk"),
+                    Path.Combine(menu, "字都智能体 卸载.lnk"),
+                    Path.Combine(desktop, "字都智能体.lnk") })
                 {
                     if (!File.Exists(path)) continue;
                     dynamic shortcut = shell.CreateShortcut(path);
@@ -325,17 +325,17 @@ namespace Operit.Installer
         /// <summary>Writes shortcuts to explicit directories for isolated ownership verification.</summary>
         internal static void RegisterShellEntries(string folder, string productCode, string programs, string desktop)
         {
-            var menu = Path.Combine(programs, "Operit2");
+            var menu = Path.Combine(programs, "字都智能体");
             Directory.CreateDirectory(menu);
             dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true));
             try
             {
-                WriteShortcut(shell, Path.Combine(menu, "Operit2.lnk"), Path.Combine(folder, "operit2.exe"), "", folder);
-                WriteShortcut(shell, Path.Combine(menu, "Operit2 Data Rescue.lnk"), Path.Combine(folder, "operit2.exe"), "--data-rescue", folder);
-                WriteShortcut(shell, Path.Combine(menu, "Operit2 Data Cleanup.lnk"), Path.Combine(folder, "Operit2DataCleanup.exe"), "", folder);
-                WriteShortcut(shell, Path.Combine(menu, "Operit2 Uninstall.lnk"), Path.Combine(Environment.SystemDirectory, "msiexec.exe"),
+                WriteShortcut(shell, Path.Combine(menu, "字都智能体.lnk"), Path.Combine(folder, "operit2.exe"), "", folder);
+                WriteShortcut(shell, Path.Combine(menu, "字都智能体 数据救援.lnk"), Path.Combine(folder, "operit2.exe"), "--data-rescue", folder);
+                WriteShortcut(shell, Path.Combine(menu, "字都智能体 数据清理.lnk"), Path.Combine(folder, "Operit2DataCleanup.exe"), "", folder);
+                WriteShortcut(shell, Path.Combine(menu, "字都智能体 卸载.lnk"), Path.Combine(Environment.SystemDirectory, "msiexec.exe"),
                     UninstallArguments(productCode), folder);
-                WriteShortcut(shell, Path.Combine(desktop, "Operit2.lnk"),
+                WriteShortcut(shell, Path.Combine(desktop, "字都智能体.lnk"),
                     Path.Combine(folder, "operit2.exe"), "", folder);
             }
             finally { Marshal.FinalReleaseComObject(shell); }

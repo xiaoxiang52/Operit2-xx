@@ -174,7 +174,7 @@ android {
 
     defaultConfig {
         applicationId = if (operitExternalRuntime) "app.operit.module" else "app.operit"
-        manifestPlaceholders["operitAppLabel"] = if (operitExternalRuntime) "Operit2 (Module)" else "Operit2"
+        manifestPlaceholders["operitAppLabel"] = if (operitExternalRuntime) "字都智能体 (模块)" else "字都智能体"
         manifestPlaceholders["operitShortcuts"] = if (operitExternalRuntime) "@xml/module_shortcuts" else "@xml/shortcuts"
         manifestPlaceholders["operitAccessibilityPackage"] = "app.operit.accessibility"
         buildConfigField("String", "OPERIT_ACCESSIBILITY_PACKAGE", "\"app.operit.accessibility\"")
@@ -218,7 +218,7 @@ android {
         debug {
             if (!operitExternalRuntime) {
                 applicationIdSuffix = ".debug"
-                manifestPlaceholders["operitAppLabel"] = "Operit2 Debug"
+                manifestPlaceholders["operitAppLabel"] = "字都智能体 Debug"
                 manifestPlaceholders["operitShortcuts"] = "@xml/debug_shortcuts"
             }
         }

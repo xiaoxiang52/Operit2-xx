@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Operit2 无障碍服务</string>
-    <string name="service_description">允许 Operit2 发现系统窗口、读取完整无障碍树并操作目标窗口。</string>
+    <string name="app_name">字都智能体 无障碍服务</string>
+    <string name="service_description">让 字都智能体 发现系统窗口、读取完整无障碍树并操作目标窗口。</string>
     <string name="brand_name">Operit 无障碍</string>
     <string name="provider_label">独立服务提供者</string>
     <string name="hero_title">连接屏幕，\n让操作顺畅发生。</string>
@@ -15,7 +15,7 @@
     <string name="description_disabled">在系统设置中开启服务，即可为 Operit 连接屏幕交互能力。</string>
     <string name="steps_title">两步，完成连接</string>
     <string name="step_one_title">开启系统授权</string>
-    <string name="step_one_description">点击上方按钮，确认风险后，在系统设置中找到并开启「Operit2 无障碍服务」。</string>
+    <string name="step_one_description">点击上方按钮，确认风险后，在系统设置中找到并开启「字都智能体 无障碍服务」。</string>
     <string name="step_two_title">回到 Operit，开始使用</string>
     <string name="step_two_description">通过屏幕交互工具读取界面，并执行点击、滑动与文字输入。</string>
     <string name="control_title">授权，始终由你掌控</string>
