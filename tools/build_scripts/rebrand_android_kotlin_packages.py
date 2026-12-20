@@ -28,6 +28,8 @@ SCOPES = [
     ("tools/apps/builtin/android-ui-server/src", "**/*.java", "app.operit.windowserver", "app.ayagent.windowserver"),
     ("tools/tests/fixtures/android_window_smoke", "**/*.java", "app.operit.windowserver", "app.ayagent.windowserver"),
     ("tools/tests/fixtures/android_video_smoke", "**/*.kt", "app.operit.windowserver", "app.ayagent.windowserver"),
+    # All AIDL contract packages (accessibility provider, etc.).
+    ("tools/apps/builtin", "**/*.aidl", "app.operit.", "app.ayagent."),
 ]
 
 
