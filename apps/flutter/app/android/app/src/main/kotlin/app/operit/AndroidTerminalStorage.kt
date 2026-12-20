@@ -1,8 +1,8 @@
-package app.operit
+package app.ayagent
 
 import android.content.Context
-import app.operit.core.tools.system.AndroidPrivilegedCommandTarget
-import app.operit.core.tools.system.AndroidRootShell
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandTarget
+import app.ayagent.core.tools.system.AndroidRootShell
 import org.json.JSONObject
 
 /** Boots the shared Rust rootfs manager under the explicitly authorized Root identity. */
@@ -13,7 +13,7 @@ internal object AndroidTerminalStorage {
         val info = context.applicationInfo
         val arguments = listOf(
             if (android.os.Process.is64Bit()) "/system/bin/app_process64" else "/system/bin/app_process32",
-            "/", "app.operit.AndroidTerminalStorage", "${info.nativeLibraryDir}/liboperit_flutter_bridge.so",
+            "/", "app.ayagent.AndroidTerminalStorage", "${info.nativeLibraryDir}/liboperit_flutter_bridge.so",
             context.filesDir.absolutePath, request.toString(),
         )
         val result = AndroidRootShell.execute(AndroidPrivilegedCommandTarget.RootAuto,

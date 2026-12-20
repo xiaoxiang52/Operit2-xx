@@ -1,4 +1,4 @@
-package app.operit.core.tools.system
+package app.ayagent.core.tools.system
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -10,14 +10,14 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
-import app.operit.R
+import app.ayagent.R
 
 class ScreenCaptureService : Service() {
     companion object {
         private const val TAG = "ScreenCaptureService"
         private const val CHANNEL_ID = "ScreenCaptureChannel"
         private const val NOTIFICATION_ID = 2001
-        private const val ACTION_START = "app.operit.action.SCREEN_CAPTURE_FGS_START"
+        private const val ACTION_START = "app.ayagent.action.SCREEN_CAPTURE_FGS_START"
 
         @Volatile
         var isMediaProjectionForegroundReady: Boolean = false

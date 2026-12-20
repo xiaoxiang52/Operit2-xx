@@ -10,7 +10,7 @@ import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 import android.widget.TextView;
-import app.operit.windowserver.IUiServer;
+import app.ayagent.windowserver.IUiServer;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ExecutorService;

@@ -1,6 +1,6 @@
-package app.operit
+package app.ayagent
 
-import app.operit.shizuku.EmbeddedShizukuActivity
+import app.ayagent.shizuku.EmbeddedShizukuActivity
 
 import android.Manifest
 import android.app.AlertDialog
@@ -15,9 +15,9 @@ import android.os.Build
 import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
-import app.operit.core.tools.system.AndroidRootExecutionMode
-import app.operit.core.tools.system.AndroidRootExecutionSettings
-import app.operit.core.tools.system.AndroidRootShell
+import app.ayagent.core.tools.system.AndroidRootExecutionMode
+import app.ayagent.core.tools.system.AndroidRootExecutionSettings
+import app.ayagent.core.tools.system.AndroidRootShell
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
@@ -275,7 +275,7 @@ class AndroidPlatformChannel(
                 if (granted) {
                     applyLocalRuntimeStorage(runtimeRoot, workspaceRoot, result)
                 } else {
-                    result.error("STORAGE_PERMISSION_REQUIRED", activity.getString(app.operit.R.string.operit_allow_storage_access), null)
+                    result.error("STORAGE_PERMISSION_REQUIRED", activity.getString(app.ayagent.R.string.operit_allow_storage_access), null)
                 }
             }
         } catch (error: Throwable) {

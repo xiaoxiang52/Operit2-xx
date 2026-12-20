@@ -33,7 +33,7 @@ import org.json.JSONArray
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import app.operit.windowserver.IUiServer
+import app.ayagent.windowserver.IUiServer
 
 /** Exercises production projection/GPU/codec classes without rebuilding or replacing the user's app. */
 class VideoSmokeActivity : Activity(), SurfaceHolder.Callback {

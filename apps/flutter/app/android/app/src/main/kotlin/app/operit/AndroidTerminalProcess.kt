@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.os.Binder
 import android.os.IBinder
@@ -6,7 +6,7 @@ import android.os.Looper
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.util.Log
-import app.operit.embeddedshizuku.DirectProcessBinder
+import app.ayagent.embeddedshizuku.DirectProcessBinder
 import org.json.JSONObject
 import java.io.Closeable
 import java.io.IOException
@@ -14,7 +14,7 @@ import java.io.IOException
 /** Owns real PTYs in a directly launched process without the Shizuku manager lifecycle. */
 internal class AndroidTerminalProcess(private val ownerUid: Int) : Binder() {
     companion object {
-        const val DESCRIPTOR = "app.operit.AndroidTerminalProcess"
+        const val DESCRIPTOR = "app.ayagent.AndroidTerminalProcess"
 
         /** Loads only the native Host, publishes to the owning app and runs the Binder endpoint. */
         @JvmStatic fun main(arguments: Array<String>) {

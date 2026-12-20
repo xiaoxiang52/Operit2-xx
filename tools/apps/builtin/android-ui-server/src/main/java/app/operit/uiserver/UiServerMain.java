@@ -1,6 +1,6 @@
-package app.operit.uiserver;
+package app.ayagent.uiserver;
 
-import app.operit.windowserver.IUiServer;
+import app.ayagent.windowserver.IUiServer;
 
 import android.content.Intent;
 import android.os.Binder;
@@ -51,7 +51,7 @@ public final class UiServerMain {
         if (Process.myUid() == 0) {
             System.load(args[3]);
             restartAsShell(new String[]{new File("/proc/self/exe").getCanonicalPath(), "/",
-                    "app.operit.uiserver.UiServerMain", args[0], args[1], args[2], args[3]});
+                    "app.ayagent.uiserver.UiServerMain", args[0], args[1], args[2], args[3]});
             throw new IllegalStateException("Shell process exec unexpectedly returned");
         }
         if (Process.myUid() != 2000 || Os.getgid() != 2000) throw new SecurityException("UI server requires uid/gid 2000");

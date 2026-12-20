@@ -1,4 +1,4 @@
-package app.operit.embeddedshizuku;
+package app.ayagent.embeddedshizuku;
 
 import android.os.Build;
 import android.os.IBinder;

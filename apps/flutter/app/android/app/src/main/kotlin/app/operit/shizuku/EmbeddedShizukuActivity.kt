@@ -1,4 +1,4 @@
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -11,7 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Button
 import androidx.recyclerview.widget.RecyclerView
-import app.operit.embeddedshizuku.R
+import app.ayagent.embeddedshizuku.R
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import rikka.shizuku.Shizuku
 import java.util.concurrent.Executors
@@ -24,7 +24,7 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
     private val deathListener = Shizuku.OnBinderDeadListener { runOnUiThread { refresh() } }
     private val permissionListener = Shizuku.OnRequestPermissionResultListener { request, grant ->
         if (request == 2408) runOnUiThread {
-            if (grant == 0) refresh() else showError(SecurityException(getString(app.operit.R.string.operit_shizuku_denied)))
+            if (grant == 0) refresh() else showError(SecurityException(getString(app.ayagent.R.string.operit_shizuku_denied)))
         }
     }
 
@@ -69,7 +69,7 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
         when (layout) {
             R.layout.home_server_status -> {
                 val connected = Shizuku.pingBinder()
-                val name = if (EmbeddedShizuku.selected(this)) getString(app.operit.R.string.operit_shizuku_embedded) else getString(app.operit.R.string.operit_shizuku_external)
+                val name = if (EmbeddedShizuku.selected(this)) getString(app.ayagent.R.string.operit_shizuku_embedded) else getString(app.ayagent.R.string.operit_shizuku_external)
                 body.findViewById<TextView>(android.R.id.text1).text = getString(
                     if (connected) R.string.home_status_service_is_running else R.string.home_status_service_not_running, name)
                 body.findViewById<TextView>(android.R.id.text2).text = getString(when {
@@ -83,7 +83,7 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
                     if (connected) R.drawable.ic_server_ok_24dp else R.drawable.ic_server_error_24dp)
                 body.findViewById<View>(android.R.id.button1).apply {
                     visibility = if (EmbeddedShizuku.selected(this@EmbeddedShizukuActivity) && connected) View.VISIBLE else View.GONE
-                    setOnClickListener { runOperation(getString(app.operit.R.string.operit_shizuku_stopping)) { EmbeddedShizuku.stop(this@EmbeddedShizukuActivity) } }
+                    setOnClickListener { runOperation(getString(app.ayagent.R.string.operit_shizuku_stopping)) { EmbeddedShizuku.stop(this@EmbeddedShizukuActivity) } }
                 }
             }
             R.layout.home_start_wireless_adb -> {
@@ -93,11 +93,11 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
                     setText(R.string.operit_pairing_guide)
                     setOnClickListener {
                         if (Build.VERSION.SDK_INT >= 30) startActivity(Intent(this@EmbeddedShizukuActivity, EmbeddedShizukuPairingActivity::class.java))
-                        else showError(IllegalStateException(getString(app.operit.R.string.operit_shizuku_wireless_android11)))
+                        else showError(IllegalStateException(getString(app.ayagent.R.string.operit_shizuku_wireless_android11)))
                     }
                 }
                 body.findViewById<View>(android.R.id.button1).setOnClickListener {
-                    runOperation(getString(app.operit.R.string.operit_shizuku_discovering)) { EmbeddedShizuku.discoverAndStart(this) }
+                    runOperation(getString(app.ayagent.R.string.operit_shizuku_discovering)) { EmbeddedShizuku.discoverAndStart(this) }
                 }
             }
             R.layout.home_external_shizuku -> {
@@ -113,7 +113,7 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
                 body.findViewById<TextView>(android.R.id.text1).setText(R.string.operit_root_description)
                 body.findViewById<View>(android.R.id.button1).apply {
                     isEnabled = true
-                    setOnClickListener { runOperation(getString(app.operit.R.string.operit_shizuku_starting)) { EmbeddedShizuku.startRoot(this@EmbeddedShizukuActivity) } }
+                    setOnClickListener { runOperation(getString(app.ayagent.R.string.operit_shizuku_starting)) { EmbeddedShizuku.startRoot(this@EmbeddedShizukuActivity) } }
                 }
             }
             R.layout.home_start_adb -> {
@@ -133,17 +133,17 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
 
     /** Connects and requests authorization from one card action without a separate backend menu. */
     private fun authorizeExternal(sui: Boolean) {
-        runOperation(getString(app.operit.R.string.operit_shizuku_connecting), onSuccess = {
+        runOperation(getString(app.ayagent.R.string.operit_shizuku_connecting), onSuccess = {
             if (Shizuku.checkSelfPermission() != 0) Shizuku.requestPermission(2408)
         }) {
             if (sui) EmbeddedShizuku.selectSui(this) else EmbeddedShizuku.selectExternal(this)
-            check(Shizuku.pingBinder()) { getString(app.operit.R.string.operit_shizuku_start_external) }
+            check(Shizuku.pingBinder()) { getString(app.ayagent.R.string.operit_shizuku_start_external) }
         }
     }
 
     /** Serializes activation while showing a Material progress dialog instead of editable ports. */
     private fun runOperation(title: String, onSuccess: () -> Unit = {}, operation: () -> Unit) {
-        val dialog = MaterialAlertDialogBuilder(this).setTitle(title).setMessage(getString(app.operit.R.string.operit_working)).setCancelable(false).show()
+        val dialog = MaterialAlertDialogBuilder(this).setTitle(title).setMessage(getString(app.ayagent.R.string.operit_working)).setCancelable(false).show()
         worker.execute {
             val error = runCatching(operation).exceptionOrNull()
             runOnUiThread {
@@ -158,7 +158,7 @@ class EmbeddedShizukuActivity : ShizukuAppBarActivity() {
 
     /** Preserves the activation error without replacing the service's actual status. */
     private fun showError(error: Throwable) {
-        MaterialAlertDialogBuilder(this).setTitle(getString(app.operit.R.string.operit_operation_failed)).setMessage(error.message ?: error.javaClass.simpleName)
+        MaterialAlertDialogBuilder(this).setTitle(getString(app.ayagent.R.string.operit_operation_failed)).setMessage(error.message ?: error.javaClass.simpleName)
             .setPositiveButton(android.R.string.ok, null).show()
     }
 

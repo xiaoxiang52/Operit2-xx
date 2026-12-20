@@ -1,4 +1,4 @@
-package app.operit.accessibility
+package app.ayagent.accessibility
 
 import android.app.ActivityManager
 import android.app.Application

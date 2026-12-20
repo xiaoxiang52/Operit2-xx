@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel

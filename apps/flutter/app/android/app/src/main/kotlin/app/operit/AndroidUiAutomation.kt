@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.content.ComponentName
 import android.content.Context
@@ -14,10 +14,10 @@ import android.graphics.Rect
 import android.hardware.display.DisplayManager
 import android.util.DisplayMetrics
 import android.view.Display
-import app.operit.core.tools.system.MediaProjectionCaptureManager
+import app.ayagent.core.tools.system.MediaProjectionCaptureManager
 import android.util.Base64
 import java.io.ByteArrayOutputStream
-import app.operit.accessibility.IUiAutomationProvider
+import app.ayagent.accessibility.IUiAutomationProvider
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.json.JSONArray
@@ -90,9 +90,9 @@ internal class AndroidUiAutomation(
             val pending = ProviderConnection()
             connection?.let { context.unbindService(it) }
             connection = null
-            val intent = Intent().setComponent(ComponentName(BuildConfig.OPERIT_ACCESSIBILITY_PACKAGE, "app.operit.accessibility.UiAutomationBinderService"))
+            val intent = Intent().setComponent(ComponentName(BuildConfig.OPERIT_ACCESSIBILITY_PACKAGE, "app.ayagent.accessibility.UiAutomationBinderService"))
             check(context.bindService(intent, pending, Context.BIND_AUTO_CREATE)) {
-                context.getString(app.operit.R.string.operit_enable_accessibility_in_settings)
+                context.getString(app.ayagent.R.string.operit_enable_accessibility_in_settings)
             }
             connection = pending
             pending

@@ -1,4 +1,4 @@
-package app.operit.embeddedshizuku;
+package app.ayagent.embeddedshizuku;
 
 import android.content.IContentProvider;
 import android.os.Bundle;

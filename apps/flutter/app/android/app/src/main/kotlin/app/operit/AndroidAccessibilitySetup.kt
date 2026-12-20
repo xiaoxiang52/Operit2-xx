@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.Activity
@@ -33,9 +33,9 @@ internal class AndroidAccessibilitySetup(private val activity: Activity) : Acces
     /** Begins the install-and-authorize sequence after an explicit grant action. */
     fun request(complete: (Throwable?) -> Unit) {
         if (hasPrivilegedAutomation()) { complete(null); return }
-        check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) { activity.getString(app.operit.R.string.operit_automation_requires_android8) }
+        check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) { activity.getString(app.ayagent.R.string.operit_automation_requires_android8) }
         check(activity.packageManager.checkSignatures(activity.packageName, PACKAGE) != PackageManager.SIGNATURE_NO_MATCH) {
-            activity.getString(app.operit.R.string.operit_accessibility_signatures_differ)
+            activity.getString(app.ayagent.R.string.operit_accessibility_signatures_differ)
         }
         flow.request(complete)
     }
@@ -66,7 +66,7 @@ internal class AndroidAccessibilitySetup(private val activity: Activity) : Acces
     }
 
     /** Checks the per-source installation authorization on supported Android versions. */
-    override fun installPermissionMessage() = activity.getString(app.operit.R.string.operit_install_permission_missing)
+    override fun installPermissionMessage() = activity.getString(app.ayagent.R.string.operit_install_permission_missing)
 
     override fun canInstallPackages(): Boolean = activity.packageManager.canRequestPackageInstalls()
 
@@ -99,6 +99,6 @@ internal class AndroidAccessibilitySetup(private val activity: Activity) : Acces
 
     private companion object {
         private const val PACKAGE = BuildConfig.OPERIT_ACCESSIBILITY_PACKAGE
-        private val SERVICE = ComponentName(PACKAGE, "app.operit.accessibility.UiAccessibilityService")
+        private val SERVICE = ComponentName(PACKAGE, "app.ayagent.accessibility.UiAccessibilityService")
     }
 }

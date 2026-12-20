@@ -1,5 +1,5 @@
 // Copied from Shizuku AdbPairingService.kt (Apache-2.0); shared owner key and lifecycle adapted.
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.annotation.TargetApi
 import android.app.*
@@ -17,7 +17,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
-import app.operit.embeddedshizuku.R
+import app.ayagent.embeddedshizuku.R
 import moe.shizuku.manager.adb.AdbMdns
 import moe.shizuku.manager.adb.AdbInvalidPairingCodeException
 import rikka.core.ktx.unsafeLazy

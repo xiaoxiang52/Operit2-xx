@@ -1,12 +1,12 @@
-package app.operit
+package app.ayagent
 
 import android.app.Activity
 import android.content.res.Configuration
 import android.view.LayoutInflater
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.view.ContextThemeWrapper
-import app.operit.embeddedshizuku.R as ShizukuR
-import app.operit.core.tools.system.AndroidRootExecutionSettings
+import app.ayagent.embeddedshizuku.R as ShizukuR
+import app.ayagent.core.tools.system.AndroidRootExecutionSettings
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout

@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.Manifest
 import android.content.BroadcastReceiver
@@ -10,9 +10,9 @@ import android.os.Build
 import android.os.Process
 import android.os.ParcelFileDescriptor
 import android.util.Base64
-import app.operit.core.tools.system.AndroidPrivilegedCommandExecutor
-import app.operit.core.tools.system.AndroidPrivilegedCommandTarget
-import app.operit.windowserver.IUiServer
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandExecutor
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandTarget
+import app.ayagent.windowserver.IUiServer
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
@@ -179,7 +179,7 @@ internal class AndroidUiServer(private val context: Context) {
             val nativeLibrary = "$libraryDirectory/liboperit_flutter_bridge.so"
             val executable = if (Process.is64Bit()) "/system/bin/app_process64" else "/system/bin/app_process32"
             command(target, "CLASSPATH=${quote("$directory/server.jar")} LD_LIBRARY_PATH=${quote(libraryDirectory)} " +
-                "$executable / app.operit.uiserver.UiServerMain ${Process.myUid()} ${quote(context.packageName)} " +
+                "$executable / app.ayagent.uiserver.UiServerMain ${Process.myUid()} ${quote(context.packageName)} " +
                 "${quote(nonce)} ${quote(nativeLibrary)} > ${quote("$directory/server.log")} 2>&1 < /dev/null &")
             launched = true
             val endpoint = ready.get(12, TimeUnit.SECONDS)

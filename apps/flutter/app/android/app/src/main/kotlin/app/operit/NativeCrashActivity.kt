@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.app.Activity
 import android.content.ClipData
@@ -18,7 +18,7 @@ import android.widget.TextView
 /** Displays a process-independent native crash screen for fatal application failures. */
 class NativeCrashActivity : Activity() {
     companion object {
-        private const val extraDetails = "app.operit.extra.CRASH_DETAILS"
+        private const val extraDetails = "app.ayagent.extra.CRASH_DETAILS"
         private const val missingDetails =
             "Crash details are unavailable. The crash screen was opened without a diagnostic report."
 

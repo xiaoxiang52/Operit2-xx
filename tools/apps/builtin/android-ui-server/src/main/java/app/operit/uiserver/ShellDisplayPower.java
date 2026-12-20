@@ -1,4 +1,4 @@
-package app.operit.uiserver;
+package app.ayagent.uiserver;
 
 import android.app.KeyguardManager;
 import android.content.Context;

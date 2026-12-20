@@ -1,9 +1,9 @@
-package app.operit
+package app.ayagent
 
 import android.content.Context
 import android.graphics.Rect
-import app.operit.core.tools.system.ProjectionGpuSurface
-import app.operit.core.tools.system.ProjectionVideoEncoder
+import app.ayagent.core.tools.system.ProjectionGpuSurface
+import app.ayagent.core.tools.system.ProjectionVideoEncoder
 import org.json.JSONObject
 
 /** Streams one shell-authorized display or window crop through the existing hardware encoder. */

@@ -1,11 +1,11 @@
-package app.operit.util
+package app.ayagent.util
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.annotation.WorkerThread
-import app.operit.R
+import app.ayagent.R
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition

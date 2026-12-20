@@ -1,4 +1,4 @@
-package app.operit.accessibility
+package app.ayagent.accessibility
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription

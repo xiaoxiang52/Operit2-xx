@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.content.ContextWrapper
 import android.content.pm.ApplicationInfo

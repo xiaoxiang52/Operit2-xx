@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 /** Holds an install continuation until the operating system finishes its authorization UI. */
 internal class StoragePermissionRequest(

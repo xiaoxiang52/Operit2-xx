@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.content.Context
 import android.os.Binder
@@ -8,10 +8,10 @@ import android.os.IBinder
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.util.Log
-import app.operit.core.tools.system.AndroidCommandDeadline
-import app.operit.core.tools.system.AndroidCommandProcessRunner
-import app.operit.core.tools.system.AndroidPrivilegedCommandResult
-import app.operit.core.tools.system.AndroidRootShell
+import app.ayagent.core.tools.system.AndroidCommandDeadline
+import app.ayagent.core.tools.system.AndroidCommandProcessRunner
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandResult
+import app.ayagent.core.tools.system.AndroidRootShell
 import moe.shizuku.server.IRemoteProcess
 import moe.shizuku.server.IShizukuService
 import org.json.JSONArray
@@ -98,7 +98,7 @@ class AndroidTerminalPrivileges private constructor(private val context: Context
         val info = context.applicationInfo
         val arguments = arrayOf(
             if (android.os.Process.is64Bit()) "/system/bin/app_process64" else "/system/bin/app_process32",
-            "/", "app.operit.AndroidTerminalProcess", info.uid.toString(), context.packageName, nonce,
+            "/", "app.ayagent.AndroidTerminalProcess", info.uid.toString(), context.packageName, nonce,
             "${info.nativeLibraryDir}/liboperit_flutter_bridge.so",
         )
         val environment = System.getenv() + mapOf(
@@ -220,7 +220,7 @@ class AndroidTerminalPrivileges private constructor(private val context: Context
                 environment["CLASSPATH"] = info.sourceDir
                 environment["LD_LIBRARY_PATH"] = info.nativeLibraryDir
                 arrayOf(if (android.os.Process.is64Bit()) "/system/bin/app_process64" else "/system/bin/app_process32",
-                    "/", "app.operit.AndroidShellCommand", "${info.nativeLibraryDir}/liboperit_flutter_bridge.so", command)
+                    "/", "app.ayagent.AndroidShellCommand", "${info.nativeLibraryDir}/liboperit_flutter_bridge.so", command)
             }
             else -> throw SecurityException("Unsupported Shizuku identity: $uid")
         }

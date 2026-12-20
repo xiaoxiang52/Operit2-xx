@@ -1,5 +1,5 @@
 // Copied from Shizuku AppBarActivity.kt (Apache-2.0); package and resource imports adapted.
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.graphics.Color
 import android.os.Build
@@ -11,7 +11,7 @@ import androidx.annotation.LayoutRes
 import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.Toolbar
 import com.google.android.material.appbar.AppBarLayout
-import app.operit.embeddedshizuku.R
+import app.ayagent.embeddedshizuku.R
 import rikka.core.ktx.unsafeLazy
 
 abstract class ShizukuAppBarActivity : ShizukuAppActivity() {

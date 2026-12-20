@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 /** Enters the mounted rootfs and drops to the app identity before executing guest code. */
 internal object AndroidChrootProcess {

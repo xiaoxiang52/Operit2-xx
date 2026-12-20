@@ -1,5 +1,5 @@
 // Copied from Shizuku AdbPairingTutorialActivity.kt (Apache-2.0); owner entry points adapted.
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
@@ -12,9 +12,9 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
-import app.operit.appBatteryUsageIntent
-import app.operit.embeddedshizuku.R
-import app.operit.embeddedshizuku.databinding.AdbPairingTutorialActivityBinding
+import app.ayagent.appBatteryUsageIntent
+import app.ayagent.embeddedshizuku.R
+import app.ayagent.embeddedshizuku.databinding.AdbPairingTutorialActivityBinding
 import rikka.compatibility.DeviceCompatibility
 
 @RequiresApi(Build.VERSION_CODES.R)

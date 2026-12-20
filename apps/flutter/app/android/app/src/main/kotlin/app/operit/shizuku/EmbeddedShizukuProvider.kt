@@ -1,8 +1,8 @@
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.os.Binder
 import android.os.Bundle
-import app.operit.AndroidTerminalPrivileges
+import app.ayagent.AndroidTerminalPrivileges
 import moe.shizuku.api.BinderContainer
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider

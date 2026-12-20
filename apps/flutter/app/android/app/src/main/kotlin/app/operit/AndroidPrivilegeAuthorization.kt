@@ -1,10 +1,10 @@
-package app.operit
+package app.ayagent
 
 import android.content.Context
 import android.content.pm.PackageManager
-import app.operit.core.tools.system.AndroidRootExecutionMode
-import app.operit.core.tools.system.AndroidRootExecutionSettings
-import app.operit.core.tools.system.AndroidRootShell
+import app.ayagent.core.tools.system.AndroidRootExecutionMode
+import app.ayagent.core.tools.system.AndroidRootExecutionSettings
+import app.ayagent.core.tools.system.AndroidRootShell
 import rikka.shizuku.Shizuku
 
 /** Represents the current Shizuku authorization state for Android host features. */

@@ -1,4 +1,4 @@
-package app.operit.uiserver;
+package app.ayagent.uiserver;
 
 import android.content.Context;
 import android.content.res.ColorStateList;

@@ -1,4 +1,4 @@
-package app.operit.uiserver;
+package app.ayagent.uiserver;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.UiAutomation;

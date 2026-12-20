@@ -1,4 +1,4 @@
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -10,10 +10,10 @@ import android.os.Looper
 import android.os.UserManager
 import android.provider.Settings
 import android.util.Log
-import app.operit.AndroidPrivilegeAuthorization
-import app.operit.AndroidTerminalPrivileges
-import app.operit.core.tools.system.AndroidRootShell
-import app.operit.core.tools.system.AndroidPrivilegedCommandTarget
+import app.ayagent.AndroidPrivilegeAuthorization
+import app.ayagent.AndroidTerminalPrivileges
+import app.ayagent.core.tools.system.AndroidRootShell
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandTarget
 import moe.shizuku.manager.adb.AdbClient
 import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.AdbMdns

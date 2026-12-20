@@ -1,4 +1,4 @@
-package app.operit.core.tools.system
+package app.ayagent.core.tools.system
 
 import android.graphics.Bitmap
 import android.graphics.Rect

@@ -1,8 +1,8 @@
-package app.operit.core.tools.system
+package app.ayagent.core.tools.system
 
 import android.content.Context
 import android.content.pm.PackageManager
-import app.operit.AndroidTerminalPrivileges
+import app.ayagent.AndroidTerminalPrivileges
 import rikka.shizuku.Shizuku
 
 /** Executes system commands through the selected, verified privileged transport. */

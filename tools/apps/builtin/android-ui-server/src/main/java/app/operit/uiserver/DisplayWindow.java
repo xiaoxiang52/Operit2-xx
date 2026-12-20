@@ -1,4 +1,4 @@
-package app.operit.uiserver;
+package app.ayagent.uiserver;
 
 import android.animation.ValueAnimator;
 import android.app.ActivityOptions;

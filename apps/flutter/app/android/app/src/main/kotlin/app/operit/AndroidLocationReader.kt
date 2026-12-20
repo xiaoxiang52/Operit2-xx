@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.Manifest
 import android.content.pm.PackageManager

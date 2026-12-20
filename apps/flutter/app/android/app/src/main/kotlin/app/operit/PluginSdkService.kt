@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.app.Service
 import android.content.Intent
@@ -13,7 +13,7 @@ class PluginSdkService : Service() {
         /** Creates a bidirectional data session using two Binder-transferred pipe handles. */
         override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
             if (code != IBinder.FIRST_CALL_TRANSACTION) return super.onTransact(code, data, reply, flags)
-            data.enforceInterface("app.operit.PluginSdk")
+            data.enforceInterface("app.ayagent.PluginSdk")
             checkNotNull(reply) { "Plugin SDK Open requires a synchronous Binder transaction" }
             val incoming = ParcelFileDescriptor.createPipe()
             try {

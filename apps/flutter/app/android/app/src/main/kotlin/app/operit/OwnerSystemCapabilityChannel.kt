@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.Manifest
 import android.app.Notification
@@ -38,12 +38,12 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Base64
 import android.util.Log
-import app.operit.core.tools.system.AndroidPrivilegedCommandExecutor
-import app.operit.core.tools.system.AndroidPrivilegedCommandTarget
-import app.operit.core.tools.system.MediaProjectionCaptureManager
-import app.operit.core.tools.system.MediaProjectionHolder
-import app.operit.core.tools.system.ScreenCaptureActivity
-import app.operit.util.OCRUtils
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandExecutor
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandTarget
+import app.ayagent.core.tools.system.MediaProjectionCaptureManager
+import app.ayagent.core.tools.system.MediaProjectionHolder
+import app.ayagent.core.tools.system.ScreenCaptureActivity
+import app.ayagent.util.OCRUtils
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -1121,11 +1121,11 @@ class OwnerSystemCapabilityChannel(
             notificationManager.createNotificationChannel(
                 NotificationChannel(
                     MUSIC_NOTIFICATION_CHANNEL_ID,
-                    activity.getString(app.operit.R.string.operit_music_channel),
+                    activity.getString(app.ayagent.R.string.operit_music_channel),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
                     setShowBadge(false)
-                    description = activity.getString(app.operit.R.string.operit_music_controls)
+                    description = activity.getString(app.ayagent.R.string.operit_music_controls)
                 },
             )
         }
@@ -1141,7 +1141,7 @@ class OwnerSystemCapabilityChannel(
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         val title = musicTitle ?: musicSource?.substringAfterLast('/') ?: "Operit"
-        val subtitle = musicArtist?.takeIf { it.isNotBlank() } ?: activity.getString(app.operit.R.string.operit_music_player)
+        val subtitle = musicArtist?.takeIf { it.isNotBlank() } ?: activity.getString(app.ayagent.R.string.operit_music_player)
         val builder =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 Notification.Builder(context, MUSIC_NOTIFICATION_CHANNEL_ID)

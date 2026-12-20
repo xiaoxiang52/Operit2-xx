@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import java.io.File
 import org.junit.Assert.assertFalse
@@ -15,10 +15,10 @@ class StorageRootAccessTest {
     @Test
     fun applicationOwnedRootsDoNotRequirePermission() {
         val owned = listOf(
-            File(temporary.root, "data/user/0/app.operit"),
-            File(temporary.root, "storage/emulated/0/Android/data/app.operit/files"),
-            File(temporary.root, "storage/emulated/0/Android/data/app.operit/cache"),
-            File(temporary.root, "storage/emulated/0/Android/media/app.operit"),
+            File(temporary.root, "data/user/0/app.ayagent"),
+            File(temporary.root, "storage/emulated/0/Android/data/app.ayagent/files"),
+            File(temporary.root, "storage/emulated/0/Android/data/app.ayagent/cache"),
+            File(temporary.root, "storage/emulated/0/Android/media/app.ayagent"),
         )
         for (root in owned) {
             assertFalse(StorageRootAccess.requiresPermission(root.path, owned))
@@ -29,7 +29,7 @@ class StorageRootAccessTest {
     /** Requires authorization without relying on the OS enumerating a matching storage volume. */
     @Test
     fun sharedStorageAliasesAndOtherUsersRequirePermission() {
-        val owned = listOf(File(temporary.root, "data/user/0/app.operit"))
+        val owned = listOf(File(temporary.root, "data/user/0/app.ayagent"))
         for (path in listOf(
             "storage/emulated/0/Operit",
             "sdcard/Operit",
@@ -45,7 +45,7 @@ class StorageRootAccessTest {
     /** Keeps sibling names and another package's directories outside the private boundary. */
     @Test
     fun matchingNamePrefixesDoNotExemptOtherDirectories() {
-        val owned = File(temporary.root, "storage/emulated/0/Android/data/app.operit/files")
+        val owned = File(temporary.root, "storage/emulated/0/Android/data/app.ayagent/files")
         for (path in listOf("files-other/runtime", "files/../other/runtime", "../app.other/files")) {
             val candidate = File(owned.parentFile, path)
             assertTrue(path, StorageRootAccess.requiresPermission(candidate.path, listOf(owned)))

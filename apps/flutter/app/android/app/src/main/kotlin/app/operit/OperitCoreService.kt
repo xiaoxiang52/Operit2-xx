@@ -1,7 +1,7 @@
-package app.operit
+package app.ayagent
 
 import android.app.Service
-import app.operit.keep_alive.KeepAliveServiceHost
+import app.ayagent.keep_alive.KeepAliveServiceHost
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -17,8 +17,8 @@ class OperitCoreService : Service() {
         private const val TAG = "OperitCoreService"
         private const val notificationChannelId = "operit_core_runtime"
         private const val notificationId = 2401
-        private const val actionStart = "app.operit.action.START_CORE_RUNTIME"
-        private const val actionSchedule = "app.operit.action.DELIVER_HOST_EVENT_SCHEDULE"
+        private const val actionStart = "app.ayagent.action.START_CORE_RUNTIME"
+        private const val actionSchedule = "app.ayagent.action.DELIVER_HOST_EVENT_SCHEDULE"
         private const val extraSchedule = "schedule"
         private const val extraFiredAtMillis = "firedAtMillis"
 

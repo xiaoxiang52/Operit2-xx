@@ -1,8 +1,8 @@
-package app.operit.core.tools.system
+package app.ayagent.core.tools.system
 
 import com.topjohnwu.superuser.Shell
 import java.util.concurrent.ExecutionException
-import app.operit.HostTaskExecutor
+import app.ayagent.HostTaskExecutor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean

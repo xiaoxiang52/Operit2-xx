@@ -1,12 +1,12 @@
 // Copied from Shizuku AppActivity.kt (Apache-2.0); adapted to the owner's theme selection.
-package app.operit.shizuku
+package app.ayagent.shizuku
 
 import android.content.res.Resources
 import android.content.res.Resources.Theme
 import android.graphics.Color
 import android.os.Build
 import androidx.annotation.RequiresApi
-import app.operit.embeddedshizuku.R
+import app.ayagent.embeddedshizuku.R
 import rikka.core.res.isNight
 import rikka.core.res.resolveColor
 import rikka.material.app.MaterialActivity

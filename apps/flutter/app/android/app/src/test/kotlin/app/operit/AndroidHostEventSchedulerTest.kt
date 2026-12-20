@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -194,7 +194,7 @@ class AndroidHostEventSchedulerTest {
         Mockito.mockConstruction(Intent::class.java).use { intents ->
             receive("hook-1")
             val serviceIntent = intents.constructed().single()
-            Mockito.verify(serviceIntent).setAction("app.operit.action.DELIVER_HOST_EVENT_SCHEDULE")
+            Mockito.verify(serviceIntent).setAction("app.ayagent.action.DELIVER_HOST_EVENT_SCHEDULE")
             val payload = org.mockito.ArgumentCaptor.forClass(String::class.java)
             Mockito.verify(serviceIntent).putExtra(Mockito.eq("schedule"), payload.capture())
             val schedule = AndroidHostEventSchedule.fromStored(JSONObject(payload.value))

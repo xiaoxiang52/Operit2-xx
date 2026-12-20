@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.app.AppOpsManager
 import android.app.Activity
@@ -10,8 +10,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Process
 import android.provider.Settings
-import app.operit.core.tools.system.AndroidPrivilegedCommandExecutor
-import app.operit.core.tools.system.AndroidPrivilegedCommandTarget
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandExecutor
+import app.ayagent.core.tools.system.AndroidPrivilegedCommandTarget
 import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
@@ -63,11 +63,11 @@ internal class AndroidPackageOperations(
             context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                 Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return result("install_app", info.packageName,
-                context.getString(app.operit.R.string.operit_allow_package_installs))
+                context.getString(app.ayagent.R.string.operit_allow_package_installs))
                 .put("installState", "permission_required")
         }
         AndroidFileOpener(context).open(file, null, null)
-        return result("install_app", info.packageName, context.getString(app.operit.R.string.operit_confirm_system_installer))
+        return result("install_app", info.packageName, context.getString(app.ayagent.R.string.operit_confirm_system_installer))
             .put("installState", "installer_opened")
     }
 

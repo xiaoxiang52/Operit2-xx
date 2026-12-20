@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.content.Intent
 import android.os.Build
@@ -14,7 +14,7 @@ class MainActivity : FlutterActivity() {
     val isExternalRuntime: Boolean get() = BuildConfig.OPERIT_EXTERNAL_RUNTIME
     companion object {
         private const val TAG = "OperitMainActivity"
-        const val NOTIFICATION_ACTIVATION_EXTRA = "app.operit.notificationActivation"
+        const val NOTIFICATION_ACTIVATION_EXTRA = "app.ayagent.notificationActivation"
         @Volatile private var activeActivity: MainActivity? = null
 
         fun currentActivity(): MainActivity? = activeActivity

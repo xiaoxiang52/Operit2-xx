@@ -1,4 +1,4 @@
-package app.operit.core.tools.system
+package app.ayagent.core.tools.system
 
 import android.content.Context
 import android.content.Intent

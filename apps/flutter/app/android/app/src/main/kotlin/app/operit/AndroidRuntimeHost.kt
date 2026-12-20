@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -35,7 +35,7 @@ class AndroidRuntimeHost(context: Context) {
     @Volatile
     private var runtimeStartupState = "preparing"
     @Volatile
-    private var runtimeStartupMessage = applicationContext.getString(app.operit.R.string.operit_runtime_preparing)
+    private var runtimeStartupMessage = applicationContext.getString(app.ayagent.R.string.operit_runtime_preparing)
 
     private val documentFileSystem = AndroidDocumentFileSystem(applicationContext)
     private val terminalPrivileges by lazy { AndroidTerminalPrivileges.shared(applicationContext) }
@@ -87,10 +87,10 @@ class AndroidRuntimeHost(context: Context) {
     fun publishBackgroundWork(encoded: String) {
         mainHandler.post {
             try {
-                app.operit.keep_alive.KeepAliveServiceHost.publishWorkSnapshot(encoded)
+                app.ayagent.keep_alive.KeepAliveServiceHost.publishWorkSnapshot(encoded)
             } catch (error: RuntimeException) {
                 Log.e(TAG, "Core work presentation failed", error)
-                app.operit.keep_alive.KeepAliveServiceHost.reportWorkError(error.toString())
+                app.ayagent.keep_alive.KeepAliveServiceHost.reportWorkError(error.toString())
             }
         }
     }
@@ -103,7 +103,7 @@ class AndroidRuntimeHost(context: Context) {
                 check(response.getBoolean("ok")) { response.getString("error") }
             } catch (error: Exception) {
                 Log.e(TAG, "Background work stop failed: $workId", error)
-                mainHandler.post { app.operit.keep_alive.KeepAliveServiceHost.reportWorkError(error.toString()) }
+                mainHandler.post { app.ayagent.keep_alive.KeepAliveServiceHost.reportWorkError(error.toString()) }
             }
         }
     }
@@ -133,7 +133,7 @@ class AndroidRuntimeHost(context: Context) {
                 roots
             }
             val startedAtMillis = System.currentTimeMillis()
-            updateRuntimeStartupStatus("preparingAssets", applicationContext.getString(app.operit.R.string.operit_runtime_preparing_assets))
+            updateRuntimeStartupStatus("preparingAssets", applicationContext.getString(app.ayagent.R.string.operit_runtime_preparing_assets))
             Log.i(TAG, "native runtime create start")
             try {
                 val leaseResponse = OperitRuntimeNative.dataRescue(
@@ -145,7 +145,7 @@ class AndroidRuntimeHost(context: Context) {
                     throw IllegalStateException("Runtime storage lease was not acquired: $leaseResponse")
                 }
                 val paths = prepareAndroidRuntimePaths(storageRoots.first, storageRoots.second)
-                updateRuntimeStartupStatus("initializingCore", applicationContext.getString(app.operit.R.string.operit_runtime_initializing))
+                updateRuntimeStartupStatus("initializingCore", applicationContext.getString(app.ayagent.R.string.operit_runtime_initializing))
                 Log.i(
                     TAG,
                     "native runtime assets ready elapsedMs=" +
@@ -166,7 +166,7 @@ class AndroidRuntimeHost(context: Context) {
                     runtimeStarting = false
                     flushPendingRuntimeEventsLocked()
                 }
-                updateRuntimeStartupStatus("ready", applicationContext.getString(app.operit.R.string.operit_runtime_ready))
+                updateRuntimeStartupStatus("ready", applicationContext.getString(app.ayagent.R.string.operit_runtime_ready))
                 Log.i(
                     TAG,
                     "native runtime create done elapsedMs=" +
@@ -177,7 +177,7 @@ class AndroidRuntimeHost(context: Context) {
                 synchronized(runtimeLock) {
                     runtimeStarting = false
                 }
-                updateRuntimeStartupStatus("failed", applicationContext.getString(app.operit.R.string.operit_runtime_failed))
+                updateRuntimeStartupStatus("failed", applicationContext.getString(app.ayagent.R.string.operit_runtime_failed))
                 throw error
             }
         }

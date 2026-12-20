@@ -1,4 +1,4 @@
-package app.operit
+package app.ayagent
 
 object OperitRuntimeNative {
     /** Runs PTY primitives inside the directly launched privileged terminal process. */

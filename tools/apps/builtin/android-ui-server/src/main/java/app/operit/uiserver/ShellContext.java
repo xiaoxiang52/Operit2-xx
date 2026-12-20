@@ -1,4 +1,4 @@
-package app.operit.uiserver;
+package app.ayagent.uiserver;
 
 import android.annotation.SuppressLint;
 import android.app.Application;
