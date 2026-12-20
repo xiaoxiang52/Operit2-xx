@@ -30,6 +30,10 @@ SCOPES = [
     ("tools/tests/fixtures/android_video_smoke", "**/*.kt", "app.operit.windowserver", "app.ayagent.windowserver"),
     # All AIDL contract packages (accessibility provider, etc.).
     ("tools/apps/builtin", "**/*.aidl", "app.operit.", "app.ayagent."),
+    # Vendored upstream sources + ProGuard rules under companion modules.
+    ("tools/apps/builtin/android-shizuku", "**/*.java", "app.operit.embeddedshizuku", "app.ayagent.embeddedshizuku"),
+    ("tools/apps/builtin/android-shizuku", "**/*.pro", "app.operit.embeddedshizuku", "app.ayagent.embeddedshizuku"),
+    ("tools/apps/builtin/android-accessibility", "**/*.md", "app.operit.accessibility", "app.ayagent.accessibility"),
 ]
 
 

@@ -12,7 +12,7 @@ import java.util.Map;
 
 import moe.shizuku.starter.ServiceStarter;
 import rikka.hidden.compat.PackageManagerApis;
-import app.operit.embeddedshizuku.SystemUsers;
+import app.ayagent.embeddedshizuku.SystemUsers;
 
 public class ShizukuUserServiceManager extends UserServiceManager {
 

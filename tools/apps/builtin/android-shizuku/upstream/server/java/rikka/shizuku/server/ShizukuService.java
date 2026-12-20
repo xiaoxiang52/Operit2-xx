@@ -37,7 +37,7 @@ import rikka.shizuku.server.api.IContentProviderUtils;
 import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.OsUtils;
 import rikka.shizuku.server.util.UserHandleCompat;
-import app.operit.embeddedshizuku.SystemUsers;
+import app.ayagent.embeddedshizuku.SystemUsers;
 
 public class ShizukuService extends Service<ShizukuUserServiceManager> {
 

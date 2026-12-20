@@ -46,7 +46,7 @@ require Flutter or build the main application. Android 8.0/API 26 is the minimum
 Open **Operit2 Accessibility** and enable its service in Android accessibility
 settings. Install a main application containing the new adapter as well.
 Both APKs must use the same signing certificate: the exported Binder service
-requires `app.operit.accessibility.permission.AUTOMATE_UI`, a signature permission.
+requires `app.ayagent.accessibility.permission.AUTOMATE_UI`, a signature permission.
 Default debug builds use the standard Android debug keystore. For release builds,
 pass `-PoperitSigningProperties=/absolute/path/to/signing.properties`. That file
 must contain `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` and
