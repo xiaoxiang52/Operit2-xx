@@ -80,7 +80,7 @@ namespace Operit.Installer
                     return;
                 }
                 if (succeeded && Operation != SetupOperation.Remove)
-                    Process.Start(new ProcessStartInfo(Path.Combine(InstallFolder, "operit2.exe")) { UseShellExecute = true });
+                    Process.Start(new ProcessStartInfo(Path.Combine(InstallFolder, "ayagent.exe")) { UseShellExecute = true });
                 Close();
                 return;
             }

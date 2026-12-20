@@ -98,7 +98,7 @@ namespace Operit.Installer
         private static string ResolveInstallationFolder(string requestedFolder)
         {
             if (!string.IsNullOrEmpty(requestedFolder)) return requestedFolder;
-            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Operit\Operit2\Installer"))
+            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Anyang\ayagent\Installer"))
             {
                 if (key == null)
                     return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "安阳字都");

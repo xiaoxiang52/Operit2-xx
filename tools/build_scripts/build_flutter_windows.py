@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from build_windows_msi import WINDOWS_ARCHITECTURES, build_windows_msi
+import rebrand_installer_residue
 
 from common import (
     DIST_DIR,
@@ -57,6 +58,9 @@ def main() -> int:
     flutter_pub_get(enforce_lockfile=args.enforce_lockfile)
     patch_geolocator_cppwinrt_input()
     patch_audioplayers_windows_targets()
+    # ZIDU FIX: 安装器层的可见文案、注册表键、协议键、清理工具文件名仍为 Operit2，
+    # 每次打包前幂等重写，确保 MSI 内不含旧品牌标识。
+    rebrand_installer_residue.main()
     # ZIDU FIX: 本地离线 SDK 无标准 upstream remote，禁用 Flutter 更新检查避免 git ls-remote 卡住
     command = [flutter_command(), "--no-version-check", "build", "windows", "--release", "--no-pub"]
     command.extend(flutter_build_options(args))

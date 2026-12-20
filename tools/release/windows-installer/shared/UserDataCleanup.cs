@@ -20,7 +20,7 @@ namespace Operit.Installer
         public string Describe()
         {
             return "将永久删除以下目录及其全部内容：\n\n" + string.Join("\n", Directories) +
-                "\n\n同时删除 Windows 凭据管理器中的 Operit2: 凭据。\n" +
+                "\n\n同时删除 Windows 凭据管理器中的 ayagent: 凭据。\n" +
                 "包含所有本机身份的聊天、设置、插件、工作区、浏览器数据和运行环境。\n" +
                 "安装版与压缩包版共用这些数据，其他副本也会失去这些本机数据。\n" +
                 "不会向其他设备或云端发送删除指令。请先导出需要保留的数据。";
@@ -248,11 +248,11 @@ namespace Operit.Installer
         /// <summary>Clears app credentials without inspecting or logging their secret values.</summary>
         private static void DeleteCredentials()
         {
-            if (!CredEnumerate("Operit2:*", 0, out var count, out var credentials))
+            if (!CredEnumerate("ayagent:*", 0, out var count, out var credentials))
             {
                 int error = Marshal.GetLastWin32Error();
                 if (error == 1168) return;
-                throw new Win32Exception(error, "无法枚举 Operit2 凭据。");
+                throw new Win32Exception(error, "无法枚举 ayagent 凭据。");
             }
             try
             {
@@ -260,9 +260,9 @@ namespace Operit.Installer
                 {
                     var credential = (Credential)Marshal.PtrToStructure(
                         Marshal.ReadIntPtr(credentials, index * IntPtr.Size), typeof(Credential));
-                    if (credential.Type == 1 && credential.TargetName.StartsWith("Operit2:", StringComparison.Ordinal)
+                    if (credential.Type == 1 && credential.TargetName.StartsWith("ayagent:", StringComparison.Ordinal)
                         && !CredDelete(credential.TargetName, credential.Type, 0))
-                        throw new Win32Exception(Marshal.GetLastWin32Error(), "无法删除 Operit2 凭据。");
+                        throw new Win32Exception(Marshal.GetLastWin32Error(), "无法删除 ayagent 凭据。");
                 }
             }
             finally { CredFree(credentials); }
@@ -271,7 +271,7 @@ namespace Operit.Installer
         /// <summary>Removes shell entries only when their registered target belongs to this app copy.</summary>
         public static void RemoveShellEntries(string folder, string productCode)
         {
-            RemoveShellEntries(folder, productCode, @"Software\Classes\operit2",
+            RemoveShellEntries(folder, productCode, @"Software\Classes\ayagent",
                 Environment.GetFolderPath(Environment.SpecialFolder.Programs),
                 Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory));
         }
@@ -303,7 +303,7 @@ namespace Operit.Installer
                         string target = shortcut.TargetPath;
                         string arguments = shortcut.Arguments;
                         if (string.Equals(target, executable, StringComparison.OrdinalIgnoreCase)
-                            || string.Equals(target, Path.Combine(folder, "Operit2DataCleanup.exe"), StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(target, Path.Combine(folder, "ayagent-data-cleanup.exe"), StringComparison.OrdinalIgnoreCase)
                             || (string.Equals(target, Path.Combine(Environment.SystemDirectory, "msiexec.exe"), StringComparison.OrdinalIgnoreCase)
                                 && arguments == UninstallArguments(productCode)))
                             File.Delete(path);
@@ -332,7 +332,7 @@ namespace Operit.Installer
             {
                 WriteShortcut(shell, Path.Combine(menu, "安阳字都.lnk"), Path.Combine(folder, "ayagent.exe"), "", folder);
                 WriteShortcut(shell, Path.Combine(menu, "安阳字都 数据救援.lnk"), Path.Combine(folder, "ayagent.exe"), "--data-rescue", folder);
-                WriteShortcut(shell, Path.Combine(menu, "安阳字都 数据清理.lnk"), Path.Combine(folder, "Operit2DataCleanup.exe"), "", folder);
+                WriteShortcut(shell, Path.Combine(menu, "安阳字都 数据清理.lnk"), Path.Combine(folder, "ayagent-data-cleanup.exe"), "", folder);
                 WriteShortcut(shell, Path.Combine(menu, "安阳字都 卸载.lnk"), Path.Combine(Environment.SystemDirectory, "msiexec.exe"),
                     UninstallArguments(productCode), folder);
                 WriteShortcut(shell, Path.Combine(desktop, "安阳字都.lnk"),

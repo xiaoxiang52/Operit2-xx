@@ -28,7 +28,7 @@ REQUIRED_FILES = (
     "flutter_windows.dll", "operit_flutter_bridge.dll",
     "operit_local_llm.dll", "fvp.dll", "mdk.dll", "msvcp140.dll", "vcruntime140.dll",
     "data/icudtl.dat", "data/app.so", "data/flutter_assets/AssetManifest.bin",
-    "Operit2DataCleanup.exe", "README-Windows.txt",
+    "ayagent-data-cleanup.exe", "README-Windows.txt",
 ) + tuple(f"bash/{name}" for name in BASH_REQUIRED_FILES)
 DEBUG_ASSET_FILES = tuple(
     f"data/flutter_assets/{name}"
@@ -99,11 +99,11 @@ def write_payload(release_dir: Path, destination: Path) -> None:
             Id="AppExecutable" if relative == Path("ayagent.exe") else path_id("F", relative),
             Source=str(path.resolve()), Name=path.name, KeyPath="no")
         ET.SubElement(component, "RegistryValue", Root="HKCU",
-            Key="Software\\Operit\\Operit2\\Installer\\Files", Name=component_id,
+            Key="Software\\Anyang\\ayagent\\Installer\\Files", Name=component_id,
             Type="integer", Value="1", KeyPath="yes")
     cleanup = ET.SubElement(group, "Component", Id="AppDirectoryCleanup", Directory="INSTALLFOLDER",
         Guid="3B8AB989-61AA-41D0-82F1-E296FF5E5A7C")
-    ET.SubElement(cleanup, "RegistryValue", Root="HKCU", Key="Software\\Operit\\Operit2\\Installer",
+    ET.SubElement(cleanup, "RegistryValue", Root="HKCU", Key="Software\\Anyang\\ayagent\\Installer",
         Name="Directories", Type="integer", Value="1", KeyPath="yes")
     for relative in directories:
         directory_id = "INSTALLFOLDER" if relative == Path(".") else path_id("D", relative)
@@ -154,9 +154,9 @@ def build_windows_msi(release_dir: Path, destination: Path) -> Path:
     # 关闭锁定模式；官方 CI 不设该变量，行为完全不变。
     lock_mode = "false" if os.environ.get("ZIDU_DOTNET_NO_LOCK") == "1" else "true"
     locked = f"-p:RestoreLockedMode={lock_mode}"
-    run([dotnet, "build", INSTALLER_DIR / "cleanup/Operit2DataCleanup.csproj", "-c", "Release",
+    run([dotnet, "build", INSTALLER_DIR / "cleanup/ayagent-data-cleanup.csproj", "-c", "Release",
          "--nologo", locked], cwd=INSTALLER_DIR)
-    shutil.copy2(INSTALLER_DIR / "build/cleanup/bin/Release/net472/Operit2DataCleanup.exe", release_dir)
+    shutil.copy2(INSTALLER_DIR / "build/cleanup/bin/Release/net472/ayagent-data-cleanup.exe", release_dir)
     shutil.copy2(INSTALLER_DIR / "README-Windows.txt", release_dir)
     payload = WORK_DIR / "Payload.wxs"
     write_payload(release_dir.resolve(), payload)

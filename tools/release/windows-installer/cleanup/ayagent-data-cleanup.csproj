@@ -3,7 +3,7 @@
     <TargetFramework>net472</TargetFramework>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
-    <AssemblyName>Operit2DataCleanup</AssemblyName>
+    <AssemblyName>ayagent-data-cleanup</AssemblyName>
     <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <LangVersion>latest</LangVersion>
