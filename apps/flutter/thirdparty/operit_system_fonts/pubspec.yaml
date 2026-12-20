@@ -15,7 +15,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: app.operit.system_fonts
+        package: app.ayagent.system_fonts
         pluginClass: OperitSystemFontsPlugin
       ios:
         pluginClass: OperitSystemFontsPlugin
@@ -28,7 +28,7 @@ flutter:
       linux:
         pluginClass: OperitSystemFontsPlugin
       ohos:
-        package: app.operit.system_fonts
+        package: app.ayagent.system_fonts
         pluginClass: OperitSystemFontsPlugin
       web:
         pluginClass: BrowserSystemFonts

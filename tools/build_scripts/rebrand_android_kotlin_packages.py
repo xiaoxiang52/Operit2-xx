@@ -46,6 +46,10 @@ NAMESPACE_FILES = [
     ("apps/flutter/thirdparty/operit_keep_alive/android/build.gradle.kts", 'namespace = "app.operit.keep_alive"', 'namespace = "app.ayagent.keep_alive"'),
     ("apps/flutter/thirdparty/operit_folder_access/android/build.gradle.kts", 'namespace = "app.operit.folder_access"', 'namespace = "app.ayagent.folder_access"'),
     ("apps/flutter/thirdparty/operit_system_fonts/android/build.gradle.kts", 'namespace = "app.operit.system_fonts"', 'namespace = "app.ayagent.system_fonts"'),
+    # pubspec android.package drives the generated GeneratedPluginRegistrant.java.
+    ("apps/flutter/thirdparty/operit_keep_alive/pubspec.yaml", 'package: app.operit.keep_alive', 'package: app.ayagent.keep_alive'),
+    ("apps/flutter/thirdparty/operit_folder_access/pubspec.yaml", 'package: app.operit.folder_access', 'package: app.ayagent.folder_access'),
+    ("apps/flutter/thirdparty/operit_system_fonts/pubspec.yaml", 'package: app.operit.system_fonts', 'package: app.ayagent.system_fonts'),
 ]
 
 

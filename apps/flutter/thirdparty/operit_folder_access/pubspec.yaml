@@ -21,7 +21,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: app.operit.folder_access
+        package: app.ayagent.folder_access
         pluginClass: OperitFolderAccessPlugin
         dartPluginClass: OperitFolderAccessAndroid
       ios:
