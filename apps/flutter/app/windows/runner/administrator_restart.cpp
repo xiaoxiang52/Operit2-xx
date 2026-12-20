@@ -140,7 +140,7 @@ void RequestOperitAdministratorRestart(HWND window, DWORD platform_thread_id) {
   Require(::StringFromGUID2(identity, identity_text.data(),
                             static_cast<int>(identity_text.size())) != 0,
           "Cannot format administrator restart identity");
-  const std::wstring event_name = std::wstring(L"Local\\Operit2.AdminRestart.") +
+  const std::wstring event_name = std::wstring(L"Local\\ayagent.AdminRestart.") +
                                  identity_text.data();
   ScopedHandle ready(::CreateEventW(nullptr, TRUE, FALSE, (event_name + L".Ready").c_str()));
   Require(ready.get() != nullptr, "Cannot create administrator readiness event");
@@ -196,7 +196,7 @@ bool CompleteOperitAdministratorRestart(std::vector<std::string>* arguments) try
                                     FALSE, parent_id));
   Require(parent.get() != nullptr, "Cannot open administrator restart parent");
   ValidateRestartParent(parent.get());
-  const std::wstring event_name = L"Local\\Operit2.AdminRestart." + wide_identity;
+  const std::wstring event_name = L"Local\\ayagent.AdminRestart." + wide_identity;
   ScopedHandle ready(::OpenEventW(EVENT_MODIFY_STATE, FALSE, (event_name + L".Ready").c_str()));
   Require(ready.get() != nullptr, "Cannot open administrator readiness event");
   ScopedHandle cancel(::OpenEventW(SYNCHRONIZE, FALSE, (event_name + L".Cancel").c_str()));

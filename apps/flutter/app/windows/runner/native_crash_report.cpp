@@ -146,7 +146,7 @@ DWORD WINAPI WriteNativeCrashReport(void* parameter) {
       L"(Windows error 0 means success.)",
       text_path, report_error, dump_path, dump_error);
   StringCchCatW(details, ARRAYSIZE(details), output);
-  MessageBoxW(nullptr, details, L"Operit2 has stopped",
+  MessageBoxW(nullptr, details, L"\u5B89\u9633\u5B57\u90FD has stopped",
               MB_OK | MB_ICONERROR | MB_TASKMODAL | MB_SETFOREGROUND);
   return 0;
 }
@@ -166,7 +166,7 @@ LONG WINAPI ReportOperitWindowsNativeCrash(EXCEPTION_POINTERS* exception) {
         L"Could not create the native crash reporter. Windows error: %lu",
         exception->ExceptionRecord->ExceptionCode,
         exception->ExceptionRecord->ExceptionAddress, error);
-    MessageBoxW(nullptr, details, L"Operit2 has stopped", MB_OK | MB_ICONERROR);
+    MessageBoxW(nullptr, details, L"\u5B89\u9633\u5B57\u90FD has stopped", MB_OK | MB_ICONERROR);
   } else {
     WaitForSingleObject(reporter, INFINITE);
     CloseHandle(reporter);

@@ -40,7 +40,7 @@ REPLACEMENTS = [
      '<Directory Id="INSTALLFOLDER" Name="ayagent" />', 1),
     ("tools/release/windows-installer/Package.wxs",
      'Value="https://github.com/AAswordman/Operit2"',
-     'Value="https://github.com/AAswordman/Operit2"', 0),  # kept: update repo
+     'Value="https://github.com/xiaoxiang52/Operit2-xx"', 1),
 
     # ---------- Windows app identity (runner) ----------
     ("apps/flutter/app/windows/runner/operit_app_identity.h",
@@ -213,6 +213,55 @@ REPLACEMENTS = [
     ("tools/build_scripts/release_artifacts.py",
      'return f"operit2-{product}-{platform}-{arch}{suffix}-{release_version()}.{extension}"',
      'return f"ayagent-{product}-{platform}-{arch}{suffix}-{release_version()}.{extension}"', 1),
+
+    # ---------- Remaining native crash dialogs / restart mutexes ----------
+    # Windows C++ uses MSVC GBK code page: Chinese must be \u-escaped wide chars.
+    ("apps/flutter/app/windows/runner/administrator_restart.cpp",
+     'L"Local\\\\Operit2.AdminRestart."',
+     'L"Local\\\\ayagent.AdminRestart."', 2),
+    ("apps/flutter/app/windows/runner/crash_channel.cpp",
+     'L"Operit2 has stopped"',
+     'L"\\u5B89\\u9633\\u5B57\\u90FD has stopped"', 1),
+    ("apps/flutter/app/windows/runner/native_crash_report.cpp",
+     'L"Operit2 has stopped"',
+     'L"\\u5B89\\u9633\\u5B57\\u90FD has stopped"', 2),
+    # Linux crash dialog (UTF-8 source, plain Chinese is fine).
+    ("apps/flutter/app/linux/runner/crash_channel.cc",
+     '"Operit2 has stopped"',
+     '"安阳字都 has stopped"', 1),
+    # CLI error banner (Rust, UTF-8 safe).
+    ("apps/cli/src/error.rs",
+     '"Operit2 has stopped\\n\\n"',
+     '"安阳字都 has stopped\\n\\n"', 1),
+
+    # ---------- Update source -> user's fork (xiaoxiang52/Operit2-xx) ----------
+    ("core/crates/foundation/util/src/GithubReleaseUtil.rs",
+     'const GITHUB_RELEASE_OWNER: &str = "AAswordman";',
+     'const GITHUB_RELEASE_OWNER: &str = "xiaoxiang52";', 1),
+    ("core/crates/foundation/util/src/GithubReleaseUtil.rs",
+     'const GITHUB_RELEASE_REPO: &str = "Operit2";',
+     'const GITHUB_RELEASE_REPO: &str = "Operit2-xx";', 1),
+    ("core/crates/foundation/util/src/GithubReleaseUtil.rs",
+     'const GITHUB_PATCH_REPO: &str = "Operit2-nightly";',
+     'const GITHUB_PATCH_REPO: &str = "Operit2-xx";', 1),
+    # About screen project link + source subtitle.
+    ("apps/flutter/app/lib/ui/features/settings/about/AboutOperitScreen.dart",
+     "https://github.com/AAswordman/Operit2'",
+     "https://github.com/xiaoxiang52/Operit2-xx'", 1),
+    ("apps/flutter/app/lib/ui/features/settings/about/AboutOperitScreen.dart",
+     "'github.com/AAswordman/Operit2'",
+     "'github.com/xiaoxiang52/Operit2-xx'", 1),
+    # Update-source validation tests: the "legitimate source" URLs must match the
+    # new fork constants, while foreign/evil sources stay rejected.
+    ("core/crates/foundation/util/src/GithubReleaseUtil.rs",
+     'https://github.com/AAswordman/Operit2/releases/',
+     'https://github.com/xiaoxiang52/Operit2-xx/releases/', 5),
+    ("core/crates/foundation/util/src/GithubReleaseUtil.rs",
+     'https://github.com/AAswordman/Operit2-nightly/releases/download/v2.0.0/{name}.update.json',
+     'https://github.com/xiaoxiang52/Operit2-xx/releases/download/v2.0.0/{name}.update.json', 1),
+    ("core/crates/foundation/util/src/GithubReleaseUtil.rs",
+     'html_url: "https://github.com/AAswordman/Operit2/releases/tag/v2.0.0-preview.1"',
+     'html_url: "https://github.com/xiaoxiang52/Operit2-xx/releases/tag/v2.0.0-preview.1"', 1),
 ]
 
 # Installer-layer visible text (字都智能体 -> 安阳字都) across installer files.
