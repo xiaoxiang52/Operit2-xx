@@ -1,0 +1,6 @@
+// Local-only build helper: allow Gradle to resolve dependencies from cache
+// when the local VLESS proxy is not running. Guarded by ZIDU_GRADLE_OFFLINE
+// so official CI (which never sets it) keeps its normal online behaviour.
+if (System.getenv('ZIDU_GRADLE_OFFLINE') == '1') {
+    gradle.startParameter.offline = true
+}
