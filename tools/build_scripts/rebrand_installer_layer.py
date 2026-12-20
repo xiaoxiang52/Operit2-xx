@@ -120,6 +120,42 @@ REPLACEMENTS: list[tuple[str, str, str, int]] = [
      '"Operit2 或相关文件正在使用中。请退出 Operit2 的所有窗口、托盘和后台进程后重新运行安装程序。',
      '"字都智能体 或相关文件正在使用中。请退出 字都智能体 的所有窗口、托盘和后台进程后重新运行安装程序。', 1),
 
+    # ---------------- Non-fatal 1926 rollback-cleanup warning ----------------
+    # MSI error 1926 during RollbackCleanup (ACL on D:\Config.Msi\*.rbf) is emitted
+    # by the Windows Installer service while removing the OLD product during a
+    # major upgrade. The engine continues and the transaction commits; the old
+    # ProcessMessage handler treated it as fatal, so Shutdown() reported
+    # "operation incomplete" although the new version was fully installed.
+    ("tools/release/windows-installer/ui/EmbeddedUI.cs",
+     """            if (messageType == InstallMessage.Error || messageType == InstallMessage.FatalExit)
+            {
+                committed = false;
+                int code = record != null && record.FieldCount >= 1 ? record.GetInteger(1) : 0;
+                diagnostics.AddFailure(code, record == null ? "Windows Installer 报告致命错误，但未提供错误记录。" : record.ToString());
+                window.Dispatcher.Invoke(new Action(window.ShowFailure));
+            }""",
+     """            if (messageType == InstallMessage.Error || messageType == InstallMessage.FatalExit)
+            {
+                int code = record != null && record.FieldCount >= 1 ? record.GetInteger(1) : 0;
+                string detail = record == null ? "Windows Installer 报告致命错误，但未提供错误记录。" : record.ToString();
+                // 1926 during RollbackCleanup is a non-fatal ACL cleanup warning from the
+                // Windows Installer service on the rollback scripts (D:\\Config.Msi\\*.rbf).
+                // The engine continues and the transaction still commits (InstallFinalize,
+                // RegisterProduct and this UI's own RegisterShellEntries all return success).
+                // Treating it as a failure makes Shutdown() report "operation incomplete"
+                // even though the new version is fully installed. Keep it in the log as a
+                // warning for diagnostics, but do not clear committed or show the error UI.
+                if (code == 1926 && diagnostics.CurrentAction == "RollbackCleanup"
+                    && messageType == InstallMessage.Error)
+                {
+                    diagnostics.Write("Warning", "错误码：1926（回滚脚本清理，非致命）\\r\\n" + detail);
+                    return MessageResult.OK;
+                }
+                committed = false;
+                diagnostics.AddFailure(code, detail);
+                window.Dispatcher.Invoke(new Action(window.ShowFailure));
+            }""", 1),
+
     # ---------------- Shared installer logic ----------------
     ("tools/release/windows-installer/shared/SetupOperation.cs",
      '已安装更新版本的 Operit2，请使用更新的安装包。',

@@ -30,6 +30,28 @@ from common import (
 )
 
 
+# ZIDU FIX: release builds must not register dev-only plugins. `flutter build`
+# normally regenerates the registrant via its own pub get (which we skip offline),
+# so strip the integration_test block here when running in offline mode.
+def strip_dev_only_plugin_registrant() -> None:
+    registrant = (FLUTTER_APP_DIR / "android/app/src/main/java/io/flutter/plugins"
+                  / "GeneratedPluginRegistrant.java")
+    if not registrant.is_file():
+        return
+    text = registrant.read_text(encoding="utf-8")
+    pattern = re.compile(
+        r'\s*try \{\s*\n'
+        r'\s*flutterEngine\.getPlugins\(\)\.add\(new dev\.flutter\.plugins\.integration_test\.IntegrationTestPlugin\(\)\);\s*\n'
+        r'\s*\} catch \(Exception e\) \{\s*\n'
+        r'\s*Log\.e\(TAG, "Error registering plugin integration_test, dev\.flutter\.plugins\.integration_test\.IntegrationTestPlugin", e\);\s*\n'
+        r'\s*\}\s*\n'
+    )
+    cleaned, count = pattern.subn("\n", text)
+    if count:
+        registrant.write_text(cleaned, encoding="utf-8")
+        print(f"stripped {count} dev-only integration_test registrant block(s)", flush=True)
+
+
 # Configures Gradle signing and returns the certificate of the selected release key.
 def ensure_android_signing() -> str:
     signing_properties = RELEASE_DIR / "secrets" / "android-signing.properties"
@@ -187,6 +209,15 @@ def main() -> int:
     # for release mode, dropping dev-only plugins (integration_test) that
     # `flutter pub get` leaves in. Gradle excludes dev-dependency modules from release
     # builds, so a registrant written by pub get alone cannot resolve those classes.
+    # ZIDU FIX: when the local VLESS proxy is not running, the implicit pub get
+    # inside `flutter build apk` fails on pub.dev advisory metadata even though
+    # every dependency is cached. With ZIDU_PUB_OFFLINE=1 we skip that implicit
+    # pub get and strip the dev-only integration_test registrant, which is what
+    # the build's own pub get would have produced for release mode. Official CI
+    # never sets this variable, so its behaviour is unchanged.
+    offline = os.environ.get("ZIDU_PUB_OFFLINE") == "1"
+    if offline:
+        strip_dev_only_plugin_registrant()
     command = [
         flutter,
         "build",
@@ -197,6 +228,8 @@ def main() -> int:
         "android-arm64",
         "--android-project-arg=operitRuntime=app",
     ]
+    if offline:
+        command.append("--no-pub")
     command.extend(flutter_build_options(args))
     if args.build_name:
         command.extend(["--build-name", args.build_name])

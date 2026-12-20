@@ -174,9 +174,23 @@ namespace Operit.Installer
             }
             if (messageType == InstallMessage.Error || messageType == InstallMessage.FatalExit)
             {
-                committed = false;
                 int code = record != null && record.FieldCount >= 1 ? record.GetInteger(1) : 0;
-                diagnostics.AddFailure(code, record == null ? "Windows Installer 报告致命错误，但未提供错误记录。" : record.ToString());
+                string detail = record == null ? "Windows Installer 报告致命错误，但未提供错误记录。" : record.ToString();
+                // 1926 during RollbackCleanup is a non-fatal ACL cleanup warning from the
+                // Windows Installer service on the rollback scripts (D:\Config.Msi\*.rbf).
+                // The engine continues and the transaction still commits (InstallFinalize,
+                // RegisterProduct and this UI's own RegisterShellEntries all return success).
+                // Treating it as a failure makes Shutdown() report "operation incomplete"
+                // even though the new version is fully installed. Keep it in the log as a
+                // warning for diagnostics, but do not clear committed or show the error UI.
+                if (code == 1926 && diagnostics.CurrentAction == "RollbackCleanup"
+                    && messageType == InstallMessage.Error)
+                {
+                    diagnostics.Write("Warning", "错误码：1926（回滚脚本清理，非致命）\r\n" + detail);
+                    return MessageResult.OK;
+                }
+                committed = false;
+                diagnostics.AddFailure(code, detail);
                 window.Dispatcher.Invoke(new Action(window.ShowFailure));
             }
             if (messageType == InstallMessage.FilesInUse || messageType == InstallMessage.RMFilesInUse)

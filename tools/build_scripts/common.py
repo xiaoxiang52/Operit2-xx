@@ -389,6 +389,11 @@ def flutter_pub_get(enforce_lockfile: bool = False, env: dict[str, str] | None =
     command = [flutter_command(), "--no-version-check", "pub", "get"]
     if enforce_lockfile:
         command.append("--enforce-lockfile")
+    # ZIDU FIX: when the local VLESS proxy is not running, pub get cannot reach
+    # pub.dev for advisory metadata even though every dependency is already cached.
+    # ZIDU_PUB_OFFLINE=1 uses the local cache; official CI never sets it.
+    if os.environ.get("ZIDU_PUB_OFFLINE") == "1":
+        command.append("--offline")
     run(command, cwd=FLUTTER_APP_DIR, env=env)
 
 
