@@ -187,7 +187,7 @@ JSON.stringify((window.__operitUserscriptMenuCommands || []).map(function(item, 
   };
   window.GM_info = {
     script: scriptMetadata,
-    scriptHandler: '字都智能体',
+    scriptHandler: '安阳字都',
     version: 'workspace-browser'
   };
   window.GM_log = function() {

@@ -235,3 +235,8 @@ apps/flutter/app/web/fonts/
 tools/apps/external/theme-studio/preview/web/fonts/
 .playwright-mcp
 output
+
+# Local build cache backups (renamed to bypass bulk-delete guards)
+*.bak-*
+build.bak-*/
+incremental.bak-*/

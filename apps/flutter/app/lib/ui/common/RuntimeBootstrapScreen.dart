@@ -273,7 +273,7 @@ class RuntimeBootstrapBrandText extends StatelessWidget {
           stops: const <double>[0, 0.56, 1],
         ).createShader(bounds);
       },
-      child: Text('字都智能体', textAlign: TextAlign.center, style: textStyle),
+      child: Text('安阳字都', textAlign: TextAlign.center, style: textStyle),
     );
   }
 }

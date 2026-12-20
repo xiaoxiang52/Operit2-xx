@@ -394,7 +394,7 @@ class _MediaStageState extends State<MediaStage> {
                     if (avatar == null)
                       Center(
                         child: Text(
-                          (title?.isNotEmpty == true ? title! : '字都智能体')
+                          (title?.isNotEmpty == true ? title! : '安阳字都')
                               .characters
                               .first,
                           style: TextStyle(

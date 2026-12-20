@@ -629,7 +629,7 @@ class _MiniDesktopSidebar extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '字都智能体',
+                        '安阳字都',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleSmall?.copyWith(

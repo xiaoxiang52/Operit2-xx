@@ -277,6 +277,34 @@ TEXT_FILES = [
     "tools/release/windows-installer/ui/SetupWindow.xaml",
     "tools/release/windows-installer/ui/SetupWindow.xaml.cs",
     "tools/release/windows-installer/cleanup/Program.cs",
+    # Localization bundles (arb sources + generated Dart) carry the old brand
+    # name across many UI strings compiled into Dart AOT.
+    "apps/flutter/app/lib/l10n/app_en.arb",
+    "apps/flutter/app/lib/l10n/app_fr.arb",
+    "apps/flutter/app/lib/l10n/app_ru.arb",
+    "apps/flutter/app/lib/l10n/app_zh.arb",
+    "apps/flutter/app/lib/l10n/generated/app_localizations.dart",
+    "apps/flutter/app/lib/l10n/generated/app_localizations_en.dart",
+    "apps/flutter/app/lib/l10n/generated/app_localizations_fr.dart",
+    "apps/flutter/app/lib/l10n/generated/app_localizations_ru.dart",
+    "apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart",
+    # Remaining user-visible Dart string literals across the UI tree.
+    "apps/flutter/app/lib/ui/common/AppToastHost.dart",
+    "apps/flutter/app/lib/ui/common/RuntimeBootstrapScreen.dart",
+    "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart",
+    "apps/flutter/app/lib/ui/features/chat/components/NewChatIntro.dart",
+    "apps/flutter/app/lib/ui/features/chat/components/share/ChatShareImageGenerator.dart",
+    "apps/flutter/app/lib/ui/features/chat/components/workspace/browser/userscripts/WorkspaceUserscriptRuntime.dart",
+    "apps/flutter/app/lib/ui/features/settings/about/AboutOperitScreen.dart",
+    "apps/flutter/app/lib/ui/features/settings/appearance/ChatAppearancePreview.dart",
+    "apps/flutter/app/lib/ui/features/settings/appearance/ThemeLivePreviewDialog.dart",
+    "apps/flutter/app/lib/ui/features/settings/model/ProviderBillingEditor.dart",
+    "apps/flutter/app/lib/ui/main/screens/ScreenRouteRegistry.dart",
+    "apps/flutter/app/lib/ui/window/MediaStage.dart",
+    # Android resource strings (document roots, core service name).
+    "apps/flutter/app/android/app/src/main/res/values/strings.xml",
+    "apps/flutter/app/android/app/src/main/res/values-ru/strings.xml",
+    "apps/flutter/app/android/app/src/main/res/values-zh/strings.xml",
 ]
 
 

@@ -2102,7 +2102,7 @@ class _OpenSourceComponent {
 
 const List<_OpenSourceComponent> _openSourceComponents = <_OpenSourceComponent>[
   _OpenSourceComponent(
-    name: '字都智能体',
+    name: '安阳字都',
     license: 'AGPL-3.0',
     description: 'AI workspace application and runtime.',
   ),
