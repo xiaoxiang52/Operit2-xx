@@ -4,7 +4,7 @@ version = "1.0"
 plugins { id("com.android.library") }
 
 android {
-    namespace = "app.operit.keep_alive"
+    namespace = "app.ayagent.keep_alive"
     compileSdk = flutter.compileSdkVersion
     defaultConfig { minSdk = 24 }
     testOptions { unitTests.isIncludeAndroidResources = true }

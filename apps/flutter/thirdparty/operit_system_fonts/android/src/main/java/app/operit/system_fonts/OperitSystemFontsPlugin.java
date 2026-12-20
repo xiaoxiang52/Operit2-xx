@@ -1,4 +1,4 @@
-package app.operit.system_fonts;
+package app.ayagent.system_fonts;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.MethodCall;

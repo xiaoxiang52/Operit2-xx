@@ -2,7 +2,7 @@ group = "app.operit.system_fonts"
 version = "0.1.0"
 plugins { id("com.android.library") }
 android {
-    namespace = "app.operit.system_fonts"
+    namespace = "app.ayagent.system_fonts"
     compileSdk = flutter.compileSdkVersion
     defaultConfig { minSdk = 24 }
     compileOptions {

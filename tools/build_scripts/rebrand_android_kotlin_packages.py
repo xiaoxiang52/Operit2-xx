@@ -34,6 +34,18 @@ SCOPES = [
     ("tools/apps/builtin/android-shizuku", "**/*.java", "app.operit.embeddedshizuku", "app.ayagent.embeddedshizuku"),
     ("tools/apps/builtin/android-shizuku", "**/*.pro", "app.operit.embeddedshizuku", "app.ayagent.embeddedshizuku"),
     ("tools/apps/builtin/android-accessibility", "**/*.md", "app.operit.accessibility", "app.ayagent.accessibility"),
+    # Local thirdparty Flutter plugins compiled into the app (package + namespace).
+    ("apps/flutter/thirdparty/operit_keep_alive", "**/*.java", "app.operit.keep_alive", "app.ayagent.keep_alive"),
+    ("apps/flutter/thirdparty/operit_folder_access", "**/*.java", "app.operit.folder_access", "app.ayagent.folder_access"),
+    ("apps/flutter/thirdparty/operit_system_fonts", "**/*.java", "app.operit.system_fonts", "app.ayagent.system_fonts"),
+    ("apps/android-module/android", "**/*.kt", "app.operit", "app.ayagent"),
+]
+
+# build.gradle namespace declarations for the local plugin modules.
+NAMESPACE_FILES = [
+    ("apps/flutter/thirdparty/operit_keep_alive/android/build.gradle.kts", 'namespace = "app.operit.keep_alive"', 'namespace = "app.ayagent.keep_alive"'),
+    ("apps/flutter/thirdparty/operit_folder_access/android/build.gradle.kts", 'namespace = "app.operit.folder_access"', 'namespace = "app.ayagent.folder_access"'),
+    ("apps/flutter/thirdparty/operit_system_fonts/android/build.gradle.kts", 'namespace = "app.operit.system_fonts"', 'namespace = "app.ayagent.system_fonts"'),
 ]
 
 
@@ -54,6 +66,17 @@ def main() -> None:
             total_files += 1
             total_hits += n
             print(f"[ok] {path.relative_to(REPO_ROOT)}: {n}x")
+    for rel, old, new in NAMESPACE_FILES:
+        path = REPO_ROOT / rel
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        n = text.count(old)
+        if n:
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            total_files += 1
+            total_hits += n
+            print(f"[ok] {rel}: {n}x")
     print(f"=== {total_files} files, {total_hits} replacements ===")
 
 
