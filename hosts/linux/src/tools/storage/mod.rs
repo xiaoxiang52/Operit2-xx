@@ -170,9 +170,9 @@ fn defaultHostSecretRoot() -> PathBuf {
 /// Returns the directory name for this Linux application's data namespace.
 pub(super) fn app_storage_name() -> &'static str {
     if env::var_os("OPERIT_DEBUG_VARIANT").as_deref() == Some(std::ffi::OsStr::new("1")) {
-        "operit2-debug"
+        "ayagent-debug"
     } else {
-        "operit2"
+        "ayagent"
     }
 }
 

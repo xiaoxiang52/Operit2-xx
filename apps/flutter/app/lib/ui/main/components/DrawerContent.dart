@@ -978,7 +978,7 @@ class _DrawerContentState extends State<DrawerContent> {
         children: <Widget>[
           Expanded(
             child: SidebarInfoCard(
-              brandName: '字都智能体',
+              brandName: '安阳字都',
               appearance: widget.appearance,
               trailing: tabs,
             ),

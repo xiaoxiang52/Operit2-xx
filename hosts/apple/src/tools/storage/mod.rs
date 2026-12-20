@@ -85,9 +85,9 @@ fn apple_secret_service() -> String {
 /// Returns the directory and Keychain namespace for the current Apple application.
 pub(super) fn app_storage_name() -> &'static str {
     if env::var_os("OPERIT_DEBUG_VARIANT").as_deref() == Some(std::ffi::OsStr::new("1")) {
-        "Operit2 Debug"
+        "ayagent Debug"
     } else {
-        "Operit2"
+        "ayagent"
     }
 }
 

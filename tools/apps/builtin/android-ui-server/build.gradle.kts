@@ -5,10 +5,10 @@ plugins {
 }
 
 android {
-    namespace = "app.operit.uiserver"
+    namespace = "app.ayagent.uiserver"
     compileSdk = 35
     defaultConfig {
-        applicationId = "app.operit.uiserver"
+        applicationId = "app.ayagent.uiserver"
         minSdk = 30
         targetSdk = 35
         versionCode = 1

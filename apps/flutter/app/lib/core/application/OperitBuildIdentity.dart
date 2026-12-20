@@ -6,4 +6,4 @@ import 'package:flutter/foundation.dart';
 const operitDebugVariant = kDebugMode;
 
 /// Identifies this application in Flutter surfaces and browser window titles.
-const operitAppDisplayName = operitDebugVariant ? '字都智能体 Debug' : '字都智能体';
+const operitAppDisplayName = operitDebugVariant ? '安阳字都 Debug' : '安阳字都';

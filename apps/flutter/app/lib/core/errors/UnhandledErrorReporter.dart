@@ -161,7 +161,7 @@ class UnhandledErrorDialog extends StatelessWidget {
         Icons.error_outline,
         color: Theme.of(context).colorScheme.error,
       ),
-      title: const Text('Operit2 encountered an error'),
+      title: const Text('安阳字都 遇到错误'),
       content: SizedBox(
         width: 760,
         child: Column(
@@ -205,7 +205,7 @@ class StartupErrorApplication extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: '字都智能体',
+      title: '安阳字都',
       home: Scaffold(
         body: SafeArea(
           child: ValueListenableBuilder<UnhandledErrorReport?>(
@@ -220,7 +220,7 @@ class StartupErrorApplication extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'Operit2 could not start',
+                      '安阳字都 无法启动',
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 8),

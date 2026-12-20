@@ -32,8 +32,8 @@ namespace Operit.Installer
         private static void Check(uint result)
         {
             if (result != 0)
-                throw new Win32Exception((int)result, "无法自动关闭正在运行的 字都智能体（系统错误 " + result
-                    + "）。请右键任务栏右下角的 字都智能体 图标，选择“退出”，再重新安装。若仍有后台进程，请在任务管理器中结束 字都智能体。");
+                throw new Win32Exception((int)result, "无法自动关闭正在运行的 安阳字都（系统错误 " + result
+                    + "）。请右键任务栏右下角的 安阳字都 图标，选择“退出”，再重新安装。若仍有后台进程，请在任务管理器中结束 安阳字都。");
         }
 
         /// <summary>Creates an isolated Restart Manager session.</summary>

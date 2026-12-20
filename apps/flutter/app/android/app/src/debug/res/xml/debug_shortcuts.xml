@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/data_rescue_shortcut_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="app.operit.debug"
-            android:targetClass="app.operit.DataRescueActivity" />
+            android:targetPackage="app.ayagent.debug"
+            android:targetClass="app.ayagent.DataRescueActivity" />
     </shortcut>
 </shortcuts>

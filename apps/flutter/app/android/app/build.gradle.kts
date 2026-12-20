@@ -146,7 +146,7 @@ val operitExternalRuntime = operitRuntime == "module"
 val operitModuleAndroid = layout.projectDirectory.dir("../../../../android-module/android")
 
 android {
-    namespace = "app.operit"
+    namespace = "app.ayagent"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
     buildFeatures { buildConfig = true; aidl = true }
@@ -173,11 +173,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = if (operitExternalRuntime) "app.operit.module" else "app.operit"
-        manifestPlaceholders["operitAppLabel"] = if (operitExternalRuntime) "字都智能体 (模块)" else "字都智能体"
+        applicationId = if (operitExternalRuntime) "app.ayagent.module" else "app.ayagent"
+        manifestPlaceholders["operitAppLabel"] = if (operitExternalRuntime) "安阳字都 (模块)" else "安阳字都"
         manifestPlaceholders["operitShortcuts"] = if (operitExternalRuntime) "@xml/module_shortcuts" else "@xml/shortcuts"
-        manifestPlaceholders["operitAccessibilityPackage"] = "app.operit.accessibility"
-        buildConfigField("String", "OPERIT_ACCESSIBILITY_PACKAGE", "\"app.operit.accessibility\"")
+        manifestPlaceholders["operitAccessibilityPackage"] = "app.ayagent.accessibility"
+        buildConfigField("String", "OPERIT_ACCESSIBILITY_PACKAGE", "\"app.ayagent.accessibility\"")
         buildConfigField("boolean", "OPERIT_EXTERNAL_RUNTIME", operitExternalRuntime.toString())
         buildConfigField("int", "OPERIT_ACCESSIBILITY_VERSION_CODE", accessibilityProviderVersion.getProperty("versionCode"))
         manifestPlaceholders["operitAppCoreEnabled"] = (!operitExternalRuntime).toString()
@@ -210,15 +210,15 @@ android {
                 ndk.abiFilters.addAll(selectedOperitRustTargets.map { it.abi })
             }
             if (name in setOf("debug", "profile")) {
-                manifestPlaceholders["operitAccessibilityPackage"] = "app.operit.accessibility.debug"
-                buildConfigField("String", "OPERIT_ACCESSIBILITY_PACKAGE", "\"app.operit.accessibility.debug\"")
+                manifestPlaceholders["operitAccessibilityPackage"] = "app.ayagent.accessibility.debug"
+                buildConfigField("String", "OPERIT_ACCESSIBILITY_PACKAGE", "\"app.ayagent.accessibility.debug\"")
             }
         }
 
         debug {
             if (!operitExternalRuntime) {
                 applicationIdSuffix = ".debug"
-                manifestPlaceholders["operitAppLabel"] = "字都智能体 Debug"
+                manifestPlaceholders["operitAppLabel"] = "安阳字都 Debug"
                 manifestPlaceholders["operitShortcuts"] = "@xml/debug_shortcuts"
             }
         }

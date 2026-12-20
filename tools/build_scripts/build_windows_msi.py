@@ -24,7 +24,7 @@ WORK_DIR = INSTALLER_DIR / "build"
 WIX_NAMESPACE = "http://wixtoolset.org/schemas/v4/wxs"
 COMPONENT_NAMESPACE = uuid.UUID("849bac31-cbcb-4ef2-a5a4-b33a9bc7ed58")
 REQUIRED_FILES = (
-    "operit2.exe", "operit2-cli.exe", "operit2-cli.runtime", "operit-core.exe", "operit-core.runtime",
+    "ayagent.exe", "operit2-cli.exe", "operit2-cli.runtime", "operit-core.exe", "operit-core.runtime",
     "flutter_windows.dll", "operit_flutter_bridge.dll",
     "operit_local_llm.dll", "fvp.dll", "mdk.dll", "msvcp140.dll", "vcruntime140.dll",
     "data/icudtl.dat", "data/app.so", "data/flutter_assets/AssetManifest.bin",
@@ -96,7 +96,7 @@ def write_payload(release_dir: Path, destination: Path) -> None:
             Directory="INSTALLFOLDER" if relative.parent == Path(".") else path_id("D", relative.parent),
             Guid=str(uuid.uuid5(COMPONENT_NAMESPACE, key)))
         ET.SubElement(component, "File",
-            Id="AppExecutable" if relative == Path("operit2.exe") else path_id("F", relative),
+            Id="AppExecutable" if relative == Path("ayagent.exe") else path_id("F", relative),
             Source=str(path.resolve()), Name=path.name, KeyPath="no")
         ET.SubElement(component, "RegistryValue", Root="HKCU",
             Key="Software\\Operit\\Operit2\\Installer\\Files", Name=component_id,
@@ -130,7 +130,7 @@ def executable_arch(path: Path) -> str:
 
 # Restores the pinned WiX tools and builds a validated, self-contained MSI.
 def build_windows_msi(release_dir: Path, destination: Path) -> Path:
-    arch = executable_arch(release_dir / "operit2.exe")
+    arch = executable_arch(release_dir / "ayagent.exe")
     wix_arch, msbuild_platform = WINDOWS_ARCHITECTURES[arch]
     for name in REQUIRED_FILES:
         # PortableGit's ARM64 launcher starts a separate x64 MSYS process.
@@ -194,7 +194,7 @@ def parse_args() -> argparse.Namespace:
 # Packages the selected release directory using the shared release asset naming.
 def main() -> int:
     args = parse_args()
-    arch = executable_arch(args.release_dir / "operit2.exe")
+    arch = executable_arch(args.release_dir / "ayagent.exe")
     destination = args.installer_path or DIST_DIR / release_asset_name("app", "windows", arch, "msi")
     build_windows_msi(args.release_dir, destination)
     return 0

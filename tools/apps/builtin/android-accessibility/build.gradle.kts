@@ -14,10 +14,10 @@ val providerVersion = Properties().apply {
 }
 
 android {
-    namespace = "app.operit.accessibility"
+    namespace = "app.ayagent.accessibility"
     compileSdk = 35
     defaultConfig {
-        applicationId = "app.operit.accessibility"
+        applicationId = "app.ayagent.accessibility"
         minSdk = 26
         targetSdk = 35
         versionCode = providerVersion.getProperty("versionCode").toInt()

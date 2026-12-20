@@ -140,7 +140,7 @@ pub(super) fn is_debug_variant() -> bool {
 
 /// Returns the directory and settings namespace for this Windows application.
 pub(super) fn app_storage_name() -> &'static str {
-    if is_debug_variant() { "Operit2 Debug" } else { "Operit2" }
+    if is_debug_variant() { "ayagent Debug" } else { "ayagent" }
 }
 
 /// Converts Rust text into a nul-terminated Windows wide string.
