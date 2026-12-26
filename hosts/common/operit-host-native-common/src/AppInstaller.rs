@@ -17,8 +17,8 @@ pub fn installPortableApp(package: &str) -> HostResult<Option<AppOperationData>>
         .unwrap_or("");
     let platform = std::env::consts::OS;
     let portable = match platform {
-        "windows" => name.starts_with("operit2-app-windows-") && name.ends_with(".zip"),
-        "linux" => name.starts_with("operit2-app-linux-") && name.ends_with(".tar.gz"),
+        "windows" => name.starts_with("ayagent-app-windows-") && name.ends_with(".zip"),
+        "linux" => name.starts_with("ayagent-app-linux-") && name.ends_with(".tar.gz"),
         _ => false,
     };
     if !portable {

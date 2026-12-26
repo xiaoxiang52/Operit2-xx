@@ -22,7 +22,7 @@ def release_asset(version, system, machine):
     architectures = {"x86_64": "x86_64", "aarch64": "aarch64", "arm64": "aarch64"}
     if machine not in architectures:
         raise ValueError(f"Unsupported server architecture: {machine}")
-    return f"operit2-cli-linux-{architectures[machine]}-{version}.tar.gz"
+    return f"ayagent-cli-linux-{architectures[machine]}-{version}.tar.gz"
 
 
 # Fetches authenticated HTTPS JSON from the official release origin.
@@ -40,7 +40,7 @@ def select_asset(release, version, name):
     if len(assets) != 1:
         raise ValueError(f"Expected exactly one official release asset: {name}")
     url = assets[0]["browser_download_url"]
-    expected = f"https://github.com/AAswordman/Operit2/releases/download/v{version}/{name}"
+    expected = f"https://github.com/xiaoxiang52/Operit2-xx/releases/download/v{version}/{name}"
     if url != expected:
         raise ValueError("Release asset is outside the official versioned download location")
     return assets[0]
@@ -89,7 +89,7 @@ def extract_executable(archive, destination):
 # Publishes a verified binary at an explicitly new path, leaving existing installations untouched.
 def download_cli(version, output):
     name = release_asset(version, platform.system(), platform.machine())
-    release = read_json("https://api.github.com/repos/AAswordman/Operit2/releases/tags/" + quote("v" + version, safe=""))
+    release = read_json("https://api.github.com/repos/xiaoxiang52/Operit2-xx/releases/tags/" + quote("v" + version, safe=""))
     asset = select_asset(release, version, name)
     manifest = artifact_integrity(asset)
     output = output.expanduser().absolute()

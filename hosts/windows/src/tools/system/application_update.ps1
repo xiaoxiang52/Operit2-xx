@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$OperitUpgradeCode = '{A60B4E40-8A60-4BCD-AB33-DA7D939E436D}'
+$OperitUpgradeCode = '{6E7B3D34-98E1-464A-B38D-6665A536244E}'
 
 # Normalizes ordinary and extended Windows paths for installation ownership checks.
 function ConvertTo-OperitPath([string]$Path) {
@@ -13,7 +13,7 @@ function ConvertTo-OperitPath([string]$Path) {
 
 # Reads the current user's MSI-owned directory without modifying registration.
 function Get-OperitRegisteredFolder {
-    $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Operit\Operit2\Installer')
+    $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Anyang\ayagent\Installer')
     if ($null -eq $key) { return $null }
     try { $registered = [string]$key.GetValue('InstallLocation') }
     finally { $key.Dispose() }
@@ -95,14 +95,14 @@ function Get-OperitMsiMetadata([string]$Package) {
 # Rejects unrelated, machine-wide, misnamed, and non-upgrade packages before shutdown.
 function Assert-OperitMsiUpdate($Installation, $Metadata, [string]$Package) {
     if (-not $Installation.msi) { throw 'The running application is not owned by an Operit MSI installation.' }
-    if ($Metadata.upgradeCode -ne $OperitUpgradeCode -or $Metadata.productName -cne 'Operit2' -or $Metadata.manufacturer -cne 'Operit') {
+    if ($Metadata.upgradeCode -ne $OperitUpgradeCode -or $Metadata.productName -cne '安阳字都' -or $Metadata.manufacturer -cne '安阳字都') {
         throw 'The update package does not belong to the Operit MSI product family.'
     }
     if ($Metadata.architecture -cne 'x64' -or -not [string]::IsNullOrEmpty($Metadata.allUsers)) {
         throw 'The update must be a per-user x64 MSI package.'
     }
     if ([string]::IsNullOrWhiteSpace($Metadata.release) -or
-        [IO.Path]::GetFileName($Package) -cne ('operit2-app-windows-x86_64-' + $Metadata.release + '.msi')) {
+        [IO.Path]::GetFileName($Package) -cne ('ayagent-app-windows-x86_64-' + $Metadata.release + '.msi')) {
         throw 'The MSI release identity does not match its update asset name.'
     }
     [void][guid]::Parse($Metadata.productCode)
@@ -164,7 +164,7 @@ function Invoke-OperitMsiUpdate([int]$ParentPid, [string]$Package, [string]$Exec
         $process = Start-Process -FilePath (Join-Path ([Environment]::SystemDirectory) 'msiexec.exe') -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
         if ($process.ExitCode -eq 3010) {
             Write-OperitUpdateResult $Log 'system_restart_required' $metadata.release 'Windows restart is required to finish installation.'
-            Show-OperitUpdateMessage 'Operit 更新需要重启 Windows 才能完成。请保存其他工作后重启电脑。' 'Operit 更新'
+            Show-OperitUpdateMessage '安阳字都 更新需要重启 Windows 才能完成。请保存其他工作后重启电脑。' '安阳字都 更新'
             return
         }
         if ($process.ExitCode -ne 0) { throw "Windows Installer failed with exit code $($process.ExitCode)." }
@@ -182,7 +182,7 @@ function Invoke-OperitMsiUpdate([int]$ParentPid, [string]$Package, [string]$Exec
         if ($null -ne $metadata) { $version = $metadata.release }
         Write-OperitUpdateResult $Log 'failed' $version $details
         if ($readyPublished) {
-            Show-OperitUpdateMessage ('Operit 更新未完成。' + [Environment]::NewLine + $details + [Environment]::NewLine + '日志：' + $Log) 'Operit 更新失败'
+            Show-OperitUpdateMessage ('安阳字都 更新未完成。' + [Environment]::NewLine + $details + [Environment]::NewLine + '日志：' + $Log) '安阳字都 更新失败'
         }
         exit 1
     } finally {
