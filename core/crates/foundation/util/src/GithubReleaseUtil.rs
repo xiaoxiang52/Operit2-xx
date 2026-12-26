@@ -546,12 +546,12 @@ impl FullUpdateTarget {
         };
         if let Some(buildType) = &self.macosInstallerType {
             return Ok(format!(
-                "operit2-app-macos-universal-{buildType}-{}.pkg",
+                "ayagent-app-macos-universal-{buildType}-{}.pkg",
                 releaseVersion.trim().trim_start_matches('v'),
             ));
         }
         Ok(format!(
-            "operit2-{}-{}-{}-{}.{}",
+            "ayagent-{}-{}-{}-{}.{}",
             self.product,
             self.platform,
             arch,
@@ -1003,7 +1003,7 @@ pub(crate) fn validateUpdatePackageSource(url: &str, name: &str) -> Result<(), S
         })
         .ok_or("Update URL must reference this project's HTTPS release assets")?;
     let (tag, asset) = path.split_once('/').ok_or("Missing release tag/asset")?;
-    if tag.is_empty() || asset != name || !name.starts_with("operit2-") || name.contains(['?', '#'])
+    if tag.is_empty() || asset != name || !name.starts_with("ayagent-") || name.contains(['?', '#'])
     {
         return Err("Invalid update release asset".into());
     }
@@ -1359,7 +1359,7 @@ mod tests {
 
     #[test]
     fn shared_update_source_validation_rejects_foreign_or_traversing_assets() {
-        let name = "operit2-app-linux-x86_64-2.0.0.tar.gz";
+        let name = "ayagent-app-linux-x86_64-2.0.0.tar.gz";
         assert!(super::validateUpdatePackageSource(
             &format!("https://github.com/xiaoxiang52/Operit2-xx/releases/download/v2.0.0/{name}"),
             name
@@ -1409,7 +1409,7 @@ mod tests {
                 .unwrap();
             assert_eq!(
                 target.assetNameForVersion("v2.0.0-preview.35").unwrap(),
-                format!("operit2-app-macos-universal-{buildType}-2.0.0-preview.35.pkg")
+                format!("ayagent-app-macos-universal-{buildType}-2.0.0-preview.35.pkg")
             );
             let other = FullUpdateTarget::app("macos", "aarch64")
                 .unwrap()
@@ -1489,7 +1489,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             selected.assetName,
-            "operit2-app-windows-x86_64-2.0.0-preview.31.msi"
+            "ayagent-app-windows-x86_64-2.0.0-preview.31.msi"
         );
         assert_eq!(
             selectLatestReleaseInfo(releases, &zip, FullUpdateChannel::Preview)
@@ -1657,7 +1657,7 @@ mod tests {
         assert_eq!(
             windows.assetName().unwrap(),
             format!(
-                "operit2-cli-windows-x86_64-{}.zip",
+                "ayagent-cli-windows-x86_64-{}.zip",
                 env!("CARGO_PKG_VERSION")
             )
         );
@@ -1666,7 +1666,7 @@ mod tests {
         assert_eq!(
             linux.assetName().unwrap(),
             format!(
-                "operit2-cli-linux-aarch64-{}.tar.gz",
+                "ayagent-cli-linux-aarch64-{}.tar.gz",
                 env!("CARGO_PKG_VERSION")
             )
         );
@@ -1679,7 +1679,7 @@ mod tests {
         assert_eq!(
             android.assetName().unwrap(),
             format!(
-                "operit2-app-android-arm64-v8a-{}.apk",
+                "ayagent-app-android-arm64-v8a-{}.apk",
                 env!("CARGO_PKG_VERSION")
             )
         );
@@ -1688,7 +1688,7 @@ mod tests {
         assert_eq!(
             macos.assetName().unwrap(),
             format!(
-                "operit2-app-macos-universal-{}.zip",
+                "ayagent-app-macos-universal-{}.zip",
                 env!("CARGO_PKG_VERSION")
             )
         );
@@ -1712,9 +1712,9 @@ mod tests {
             prerelease: true,
             assets: vec![GitHubReleaseAsset {
                 digest: None,
-                name: "operit2-cli-windows-x86_64-2.0.0-preview.1.zip".to_string(),
+                name: "ayagent-cli-windows-x86_64-2.0.0-preview.1.zip".to_string(),
                 browser_download_url:
-                    "https://github.com/xiaoxiang52/Operit2-xx/releases/download/v2.0.0-preview.1/operit2-cli-windows-x86_64-2.0.0-preview.1.zip"
+                    "https://github.com/xiaoxiang52/Operit2-xx/releases/download/v2.0.0-preview.1/ayagent-cli-windows-x86_64-2.0.0-preview.1.zip"
                         .to_string(),
             }],
         }];
@@ -1762,7 +1762,7 @@ mod tests {
         for (product, platform, arch, packagedArch, extension) in targets {
             let target = FullUpdateTarget::new(product, platform, arch).unwrap();
             for version in ["2.0.0-preview.16", "2.0.0"] {
-                let stem = format!("operit2-{product}-{platform}-{packagedArch}");
+                let stem = format!("ayagent-{product}-{platform}-{packagedArch}");
                 let expected = format!("{stem}-{version}.{extension}");
                 assert_eq!(target.assetNameForVersion(version).unwrap(), expected);
                 for (name, accepted) in [
@@ -1771,7 +1771,7 @@ mod tests {
                     (format!("{stem}-1.9.0.{extension}"), false),
                     (format!("{stem}.{extension}"), false),
                     (
-                        format!("operit2-other-{platform}-{packagedArch}-{version}.{extension}"),
+                        format!("ayagent-other-{platform}-{packagedArch}-{version}.{extension}"),
                         false,
                     ),
                 ] {
